@@ -38,3 +38,11 @@ Without them visitors see "Your request was not sent" and a WhatsApp link.
 Then add the site to Google Search Console and submit `https://massivedynamic.dev/sitemap.xml`.
 
 Why it is built this way: [design](docs/superpowers/specs/2026-12-28-website-redesign-design.md).
+
+## The 3D film (`/film/`)
+
+`src/film.js` uses three.js. The site build does not bundle it, so after a change run:
+
+```sh
+npx -y -p esbuild -p three sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v esbuild)")")" esbuild src/film.js --bundle --minify --format=esm --outfile=public/film/film.js'
+```

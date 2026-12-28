@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SuqRx, the pharmacy app | Massive Dynamic</title>
+<meta name="description" content="SuqRx by Massive Dynamic: stock, sales and expiry dates for pharmacies in Ethiopia, on one phone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Inter; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+:root { --white: 0; }
+body { margin: 0; background: #000; color: #f5f5f7; font: 400 1.0625rem/1.47 -apple-system, "SF Pro Display", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(4.6rem, 15vw, 11rem); font-weight: 650; letter-spacing: -.055em; line-height: .95; }
+h2 { font-size: clamp(2.5rem, 6.4vw, 5.2rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.03; }
+.beat p { font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.3; margin-top: .8rem; color: #a1a1a6; }
+.beat { padding: 4rem 1.5rem; text-align: center; }
+.beat img { display: block; width: min(20rem, 70%); height: auto; margin: 2rem auto 0; border-radius: 1.5rem; }
+header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .7rem max(1.25rem, (100% - 70rem) / 2); }
+.logo { display: block; width: 2.6rem; aspect-ratio: 178 / 168; background: url(/img/logo.webp) left / auto 100% no-repeat; }
+.btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 1.35rem; border-radius: 99px; border: 1px solid #1b59f8; background: #1b59f8; color: #fff; text-decoration: none; }
+.btn.quiet { background: none; color: #1b59f8; }
+header .btn { min-height: 2.25rem; font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.beat p.actions { font-size: 1.0625rem; margin-top: 1.4rem; }
+:focus-visible { outline: 3px solid #6b97ff; outline-offset: 3px; }
+canvas { display: none; }
+.film .track { height: 900vh; height: 900lvh; }
+.film .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: color-mix(in srgb, #fff calc(var(--white) * 100%), #000); }
+.film canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.film .beat { position: absolute; inset: 0; height: 100svh; padding: clamp(5rem, 13svh, 8.5rem) 1.5rem 2rem; pointer-events: none; }
+.film .beat a { pointer-events: auto; }
+.film .beat img { display: none; }
+.light body { color: #1d1d1f; }
+.light .beat p { color: #6e6e73; }
+@media (min-width: 56rem) { .film .side { text-align: left; padding: 0 0 0 max(3rem, (100% - 72rem) / 2); display: grid; align-content: center; justify-items: start; } .film .side > * { max-width: 8.6em; } .film .side p { max-width: 20em; } }
+</style>
+</head>
+<body>
+<header><a class="logo" href="/" aria-label="Massive Dynamic"></a><a class="btn" href="https://wa.me/251966923563">WhatsApp</a></header>
+<main class="track"><div class="stage">
+<canvas aria-hidden="true"></canvas>
+<section class="beat side" data-from="0" data-to=".12"><h1>SuqRx</h1><p>The pharmacy app from Massive Dynamic.</p></section>
+<section class="beat" data-from=".2" data-to=".35"><h2>Your stock. Your sales. Right here.</h2><img src="/film/suqrx.webp" width="1080" height="2260" alt="SuqRx home screen with today's takings, sales, and products expired or expiring soon"></section>
+<section class="beat side" data-from=".5" data-to=".64"><h2>Know what expires before it does.</h2><p>Every batch. Every date.</p></section>
+<section class="beat" data-from=".73" data-to=".86"><h2>And for the bar, ServePoint.</h2><p>Every order, down to the last birr.</p><img src="/film/servepoint.webp" width="1520" height="870" alt="ServePoint till screen listing open tables and their totals in birr" loading="lazy"></section>
+<section class="beat" data-from=".92" data-to="1"><h2>Made for how you work.</h2><p class="actions"><a class="btn" href="https://wa.me/251966923563">Message us on WhatsApp</a><a class="btn quiet" href="tel:+251966923563">Call</a></p></section>
+</div></main>
+<script src="/film/film.js" type="module"></script>
+</body>
+</html>
