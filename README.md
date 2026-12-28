@@ -21,10 +21,10 @@ No packages to install; needs Node 18 or newer.
 
 ## Publish
 
-Run from this folder, so the `functions/` folder is included:
+Every push to `main` goes live. Cloudflare serves the committed `dist/` folder and runs no build, so rebuild first:
 
 ```bash
-npm test && npx wrangler pages deploy dist --project-name <your Pages project>
+npm test && git add -A && git commit -m "Describe the change" && git push
 ```
 
 The form needs two settings in Cloudflare (Workers & Pages > the project > Settings > Variables and Secrets).

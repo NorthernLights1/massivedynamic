@@ -1,0 +1,4 @@
+name = "massivedynamic"
+compatibility_date = "2024-11-01"
+# Cloudflare serves this folder on every push. It runs no build, so dist/ is committed.
+pages_build_output_dir = "dist"
