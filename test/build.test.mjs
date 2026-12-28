@@ -16,9 +16,13 @@ before(() => {
   pages = walk(dist).filter((f) => f.endsWith(".html")).map((file) => ({ file: file.slice(dist.length), html: readFileSync(file, "utf8") }));
 });
 
+test("styles, script and pictures carry a version, so browsers never mix old and new", () => {
+  for (const { file, html } of pages) assert.doesNotMatch(html, /\/(?:style\.css|site\.js|img\/[^"]+\.webp)"/, file);
+});
+
 test("every internal link, image and script exists", () => {
   for (const { file, html } of pages) {
-    for (const [, target] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    for (const [, target] of html.matchAll(/(?:href|src)="(\/[^"?]*)(?:\?v=[0-9a-f]{8})?"/g)) {
       const [path, id] = target.split("#");
       const found = path.endsWith("/") ? join(dist, path, "index.html") : join(dist, path);
       assert.ok(existsSync(found), `${file} points to missing ${target}`);

@@ -1,5 +1,6 @@
 // Turns src/ and public/ into dist/. Run: npm run build
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { T } from "./src/content.mjs";
@@ -12,6 +13,9 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, "public"), dist, { recursive: true });
 cpSync(join(root, "src/style.css"), join(dist, "style.css"));
 
+// Browsers keep these files for hours, so the address changes whenever the content does.
+const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp))"/g, (_, file) =>
+  `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const pages = [];
@@ -91,7 +95,7 @@ ${body}
 `;
   const file = path === "/404" ? "404.html" : join(b, path, "index.html");
   mkdirSync(dirname(join(dist, file)), { recursive: true });
-  writeFileSync(join(dist, file), html);
+  writeFileSync(join(dist, file), fresh(html));
   if (index) pages.push({ url, both, path });
 }
 
