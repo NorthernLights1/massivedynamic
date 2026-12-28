@@ -41,7 +41,7 @@ export function normalisePhone(raw) {
 function page(status, lang, title, body, buttons) {
   const t = TEXT[lang];
   return new Response(
-    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Massive Dynamic</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap notice"><a class="brand" href="${t.home}"><img src="/img/logo.webp" width="675" height="168" alt="Massive Dynamic"></a><h1>${title}</h1><p class="lead">${body}</p><p class="actions">${buttons}</p></main></body></html>`,
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Massive Dynamic</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap notice"><a class="brand" href="${t.home}"><img src="/img/logo.webp" width="658" height="168" alt="Massive Dynamic"></a><h1>${title}</h1><p class="lead">${body}</p><p class="actions">${buttons}</p></main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
 }
