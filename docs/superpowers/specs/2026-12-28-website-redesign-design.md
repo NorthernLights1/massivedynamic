@@ -38,6 +38,7 @@ Second version, after the owner found the first too plain. References: Apple, St
 - **Signature:** the opening scene. Paper records fly into a phone as the visitor scrolls, and each becomes a row.
 - **Work:** full cards, one colour world per project, that stack over each other.
 - **ERP:** real switches that write the WhatsApp message.
+- **Brand:** the owner's logo; cobalt, teal and navy come from it.
 - **Type:** Inter, tight and large; Noto Sans Ethiopic for Amharic. Self-hosted.
 - **Motion:** `public/site.js` sets one number per scene, `src/style.css` moves things with it. Only transform and
   opacity. With reduced motion or no script the pages are still and complete.

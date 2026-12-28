@@ -3,7 +3,7 @@
 export const WORK = [
   {
     slug: "suqrx-pharmacy-stock-app",
-    world: "violet",
+    world: "blue",
     name: "SuqRx",
     kind: { en: "Pharmacy stock and sales app", am: "የመድኃኒት ቤት ክምችትና ሽያጭ መተግበሪያ" },
     summary: {

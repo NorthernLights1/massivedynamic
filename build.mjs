@@ -24,6 +24,7 @@ const business = {
   alternateName: "ማሲቭ ዳይናሚክ",
   url: `${SITE}/`,
   image: `${SITE}/og.png`,
+  logo: `${SITE}/icon.png`,
   telephone: PHONE,
   address: { "@type": "PostalAddress", addressCountry: "ET" },
   areaServed: { "@type": "Country", name: "Ethiopia" },
@@ -61,7 +62,8 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:locale" content="${lang === "am" ? "am_ET" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/style.css">
@@ -71,7 +73,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${b}/">Massive Dynamic</a>
+<a class="brand" href="${b}/"><img src="/img/logo.webp" width="675" height="168" alt="Massive Dynamic"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t.nav.menu}</button>
 <nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a></nav>
 <a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a>
@@ -155,7 +157,7 @@ const picker = (lang) => {
 <p class="verdict"><span aria-live="polite">${k.few}</span> <a class="btn" href="${WHATSAPP}">${k.ask}</a></p></div></section>`;
 };
 
-const talk = (lang, chosen, tag = "h2") => `<section class="talk"><div class="wrap"><div><${tag}>${tag === "h1" ? T[lang].contact.h1 : T[lang].home.contactH}</${tag}><p class="lead">${T[lang].contact.lead}</p>${contactButtons(lang)}</div>${form(lang, chosen)}</div></section>`;
+const talk = (lang, chosen, tag = "h2") => `<section class="talk"><div class="wrap"><div><img class="mark" src="/img/mark.webp" width="466" height="367" alt="" loading="lazy"><${tag}>${tag === "h1" ? T[lang].contact.h1 : T[lang].home.contactH}</${tag}><p class="lead">${T[lang].contact.lead}</p>${contactButtons(lang)}</div>${form(lang, chosen)}</div></section>`;
 
 const crumbs = (items) => ({
   "@context": "https://schema.org",
