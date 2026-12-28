@@ -1,8 +1,19 @@
+// Every project names one of these. A new project shows up under its industry by itself,
+// and an industry shows up as soon as it has a project.
+export const CATEGORIES = {
+  health: { name: { en: "Health", am: "ጤና" }, line: { en: "Pharmacies, clinics and medical suppliers.", am: "መድኃኒት ቤቶች፣ ክሊኒኮች እና አከፋፋዮች።" } },
+  hospitality: { name: { en: "Bars and restaurants", am: "ባር እና ምግብ ቤት" }, line: { en: "Orders, stock and cash, every shift.", am: "ትዕዛዝ፣ ክምችት እና ገንዘብ፣ በየፈረቃው።" } },
+  games: { name: { en: "Games and payments", am: "ጨዋታ እና ክፍያ" }, line: { en: "Live play with a birr wallet.", am: "ቀጥታ ጨዋታ ከብር ዋሌት ጋር።" } },
+  office: { name: { en: "Learning and documents", am: "ትምህርት እና ሰነዶች" }, line: { en: "Staff training, and AI that reads your files.", am: "የሠራተኛ ሥልጠና፣ እና ሰነዶችዎን የሚያነብ AI።" } },
+  web: { name: { en: "Websites", am: "ድረ-ገጾች" }, line: { en: "Sites your own staff can update.", am: "ሠራተኞችዎ ራሳቸው የሚያዘምኗቸው ድረ-ገጾች።" } },
+};
+
 // Portfolio. Client names stay out unless the client agreed.
 // `am` is the short text used on Amharic pages; the case study itself is in English.
 export const WORK = [
   {
     slug: "suqrx-pharmacy-stock-app",
+    category: "health",
     line: { en: "Know what expires before it does.", am: "ጊዜው ከማለፉ በፊት ይወቁ።" },
     name: "SuqRx",
     kind: { en: "Pharmacy stock and sales app", am: "የመድኃኒት ቤት ክምችትና ሽያጭ መተግበሪያ" },
@@ -26,6 +37,7 @@ export const WORK = [
   },
   {
     slug: "clinic-patient-card-system",
+    category: "health",
     line: { en: "Lost the card? Search the name.", am: "ካርዱ ጠፋ? በስም ይፈልጉ።" },
     name: "Clinic card system",
     kind: { en: "Patient records for a clinic", am: "ለክሊኒክ የታካሚ ካርድ ሲስተም" },
@@ -49,6 +61,7 @@ export const WORK = [
   },
   {
     slug: "servepoint-bar-restaurant-pos",
+    category: "hospitality",
     line: { en: "Every order, down to the last birr.", am: "እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።" },
     name: "ServePoint",
     kind: { en: "Point of sale for bars and clubs", am: "ለባር እና ክለብ የሽያጭ ሲስተም" },
@@ -72,6 +85,7 @@ export const WORK = [
   },
   {
     slug: "pharmacy-wholesale-system",
+    category: "health",
     line: { en: "Cash, credit and consignment in one place.", am: "ጥሬ ገንዘብ፣ ዱቤ እና አደራ በአንድ ቦታ።" },
     name: "Pharmacy wholesale system",
     kind: { en: "Stock, credit and consignment for a wholesaler", am: "ለመድኃኒት ጅምላ አከፋፋይ የክምችትና የብድር ሲስተም" },
@@ -95,6 +109,7 @@ export const WORK = [
   },
   {
     slug: "real-time-bingo-platform",
+    category: "games",
     line: { en: "Live rounds. Draws anyone can check.", am: "ቀጥታ ጨዋታ። ሊረጋገጥ የሚችል ዕጣ።" },
     dark: true,
     name: "Bingo platform",
@@ -121,21 +136,21 @@ export const WORK = [
 
 export const SMALLER = [
   {
-    name: { en: "Handbook generator", am: "የመመሪያ መጽሐፍ አዘጋጅ" },
+    category: "office", icon: 7, name: { en: "Handbook generator", am: "የመመሪያ መጽሐፍ አዘጋጅ" },
     text: {
       en: "Reads a company's PDF documents, answers questions with sources, and drafts long handbooks using AI.",
       am: "የድርጅት PDF ሰነዶችን አንብቦ ምንጭ ጠቅሶ ጥያቄዎችን ይመልሳል፤ በAI ረጅም መመሪያዎችን ያዘጋጃል።",
     },
   },
   {
-    name: { en: "Website for a non-profit", am: "ለበጎ አድራጎት ድርጅት ድረ-ገጽ" },
+    category: "web", icon: 8, name: { en: "Website for a non-profit", am: "ለበጎ አድራጎት ድርጅት ድረ-ገጽ" },
     text: {
       en: "A WordPress site the organisation's own staff can update with news and events.",
       am: "የድርጅቱ ሠራተኞች ዜና እና ዝግጅቶችን ራሳቸው የሚያዘምኑት የWordPress ድረ-ገጽ።",
     },
   },
   {
-    name: { en: "Moodle packaged for servers", am: "Moodle ለሰርቨር የተዘጋጀ" },
+    category: "office", icon: 5, name: { en: "Moodle packaged for servers", am: "Moodle ለሰርቨር የተዘጋጀ" },
     text: {
       en: "The Moodle learning platform packaged so it installs the same way on any server.",
       am: "የMoodle የመማሪያ ሲስተም በማንኛውም ሰርቨር ላይ በተመሳሳይ መንገድ እንዲጫን የተዘጋጀ።",

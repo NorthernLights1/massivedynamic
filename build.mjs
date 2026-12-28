@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { T } from "./src/content.mjs";
-import { SMALLER, WORK } from "./src/work.mjs";
+import { CATEGORIES, SMALLER, WORK } from "./src/work.mjs";
 import { BUDGETS, PHONE, PHONE_LABEL, SERVICES, SITE, WHATSAPP, esc } from "./src/site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -14,7 +14,7 @@ cpSync(join(root, "public"), dist, { recursive: true });
 cpSync(join(root, "src/style.css"), join(dist, "style.css"));
 
 // Browsers keep these files for hours, so the address changes whenever the content does.
-const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp))"/g, (_, file) =>
+const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
   `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
@@ -37,7 +37,7 @@ const business = {
 };
 
 /** path is language-neutral ("/work/"); both=false means the page exists in English only. */
-function page(lang, path, { title, desc, body, ld = [], both = true, index = true }) {
+function page(lang, path, { title, desc, body, ld = [], both = true, index = true, film = false }) {
   const t = T[lang];
   const b = base(lang);
   const url = `${SITE}${b}${path}`;
@@ -69,15 +69,16 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? [] : ["film"])' : ""})</script>
 <link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>${film ? `
+<script src="/film/film.js" type="module" onerror="document.documentElement.classList.remove('film')"></script>` : ""}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${b}/"><img src="/img/logo.webp" width="658" height="168" alt="Massive Dynamic"></a>
+<a class="brand" href="${b}/"><img src="/img/logo.webp" width="658" height="168" alt="Massive Dynamic">${film ? '<img class="on-dark" src="/img/logo-light.webp" width="658" height="168" alt="">' : ""}</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.nav.menu}"><i></i><i></i></button>
 <nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a><a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a></nav>
 <a class="btn mini" href="${WHATSAPP}">${t.whatsapp}</a>
@@ -128,13 +129,29 @@ const work = (slug) => WORK.find((w) => w.slug.startsWith(slug));
 
 /** One apple-style tile: name, one line, buttons, product. */
 const tile = ({ name, line, links, art, dark, cls = "", tag = "h2", note = "" }) => `<article class="tile ${cls}${dark ? " dark" : ""}">
-<div class="tile-text"><${tag}>${name}</${tag}><p>${line}</p><p class="actions">${links}</p>${note ? `<small>${note}</small>` : ""}</div>
+<div class="tile-text"><${tag}>${name}</${tag}><p>${line}</p>${links ? `<p class="actions">${links}</p>` : ""}${note ? `<small>${note}</small>` : ""}</div>
 <div class="art">${art}</div></article>`;
 const workTile = (lang, w, tag) => tile({
   name: esc(w.name), line: esc(w.line[lang]), dark: w.dark, tag, note: T[lang].englishOnly,
   links: `<a class="btn" href="${caseLink(w)}" aria-label="${T[lang].learn}: ${esc(w.name)}">${T[lang].learn}</a>`,
   art: w.image ? device(w.image) : glyph(w.icon, "orange"),
 });
+const smallTile = (lang, w, tag) => tile({ name: w.name[lang], line: w.text[lang], tag, links: "", art: glyph(w.icon, "indigo") });
+
+/** Industries that have at least one project, in the order of CATEGORIES. */
+const industries = Object.entries(CATEGORIES)
+  .map(([key, c]) => ({ key, ...c, work: WORK.filter((w) => w.category === key), small: SMALLER.filter((w) => w.category === key) }))
+  .filter((c) => c.work.length + c.small.length);
+
+const filmPictures = [null, "suqrx", null, "servepoint", null];
+const filmScenes = [[0, 0.12], [0.2, 0.35], [0.5, 0.64], [0.73, 0.86], [0.92, 1]];
+const film = (lang) => `<div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
+${T[lang].film.map(([title, text], i) => {
+  const img = filmPictures[i] && work(filmPictures[i]).image;
+  const tag = i ? "h2" : "h1";
+  return `<section class="beat${i === 0 || i === 2 ? " side" : ""}" data-from="${filmScenes[i][0]}" data-to="${filmScenes[i][1]}"><${tag}>${title}</${tag}><p>${text}</p>${i === 4 ? `<p class="actions"><a class="btn" href="${WHATSAPP}">${T[lang].whatsappLong}</a><a class="btn quiet" href="${base(lang)}/work/">${T[lang].seeWork}</a></p>` : ""}${img ? device(img) : ""}</section>`;
+}).join("\n")}
+</div></div>`;
 
 const icons = [
   "M5 20V10M12 20V4M19 20v-7",
@@ -144,6 +161,8 @@ const icons = [
   "M4 5h16v11H4zM9 20h6M12 16v4",
   "M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5",
   "M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.5 8.500z",
+  "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4",
+  "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18",
 ];
 const picker = (lang) => {
   const k = T[lang].pick;
@@ -169,17 +188,24 @@ for (const lang of ["en", "am"]) {
   page(lang, "/", {
     ...h,
     ld: [business],
-    body: `<div class="stack" id="services">
-${tile({ name: h.h1, line: h.lead, tag: "h1", cls: "hero",
-  links: `<a class="btn" href="${b}/services/custom-software-development-ethiopia/" aria-label="${t.learn}: ${h.h1}">${t.learn}</a><a class="btn quiet" href="${WHATSAPP}">${t.whatsapp}</a>`,
-  art: device(work("servepoint").image, true) + device(work("suqrx").image, true) })}
-${tile({ name: h.erp[0], line: h.erp[1], dark: true, cls: "erp",
+    film: true,
+    body: `${film(lang)}
+<section class="part"><div class="wrap center"><h2>${t.industries[0]}</h2><p class="lead">${t.industries[1]}</p></div>
+<div class="grid">${industries.map((c) => {
+  const first = c.work.find((w) => w.image);
+  return tile({ name: c.name[lang], line: c.line[lang], tag: "h3", dark: first?.dark,
+    links: `<a class="btn" href="${b}/work/#${c.key}" aria-label="${t.seeProjects}: ${c.name[lang]}">${t.seeProjects}</a>`,
+    art: first ? device(first.image) : glyph((c.work[0] ?? c.small[0]).icon, "indigo") });
+}).join("\n")}
+${tile({ name: t.yours[0], line: t.yours[1], tag: "h3", links: `<a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a>`, art: `<svg class="glyph blank" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 17v14M17 24h14"/></svg>` })}</div></section>
+<section class="part" id="services"><h2 class="wrap center">${t.servicesH}</h2>
+${tile({ name: h.erp[0], line: h.erp[1], dark: true, cls: "erp", tag: "h3",
   links: `<a class="btn" href="${b}/services/erp-implementation-ethiopia/" aria-label="${t.learn}: ERP">${t.learn}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a>`,
   art: ["blue", "orange", "green", "red", "indigo", "cyan"].map((c, i) => `<span>${glyph(i, c)}${t.pick.items[i][0]}</span>`).join("") })}
-</div>
-<div class="grid">${["suqrx", "real-time", "clinic", "servepoint", "pharmacy"].map((s) => workTile(lang, work(s))).join("\n")}
-${tile({ name: t.services["cloud-it-support-ethiopia"].name, line: h.cloudLine, art: glyph(6, "blue"),
-  links: `<a class="btn" href="${b}/services/cloud-it-support-ethiopia/" aria-label="${t.learn}: ${t.services["cloud-it-support-ethiopia"].name}">${t.learn}</a>` })}</div>
+<div class="grid">${tile({ name: h.h1, line: h.lead, tag: "h3", art: device(work("clinic").image),
+  links: `<a class="btn" href="${b}/services/custom-software-development-ethiopia/" aria-label="${t.learn}: ${h.h1}">${t.learn}</a>` })}
+${tile({ name: t.services["cloud-it-support-ethiopia"].name, line: h.cloudLine, tag: "h3", art: glyph(6, "blue"),
+  links: `<a class="btn" href="${b}/services/cloud-it-support-ethiopia/" aria-label="${t.learn}: ${t.services["cloud-it-support-ethiopia"].name}">${t.learn}</a>` })}</div></section>
 <section class="steps"><div class="wrap"><h2>${h.stepsH}</h2></div><ol class="row" tabindex="0" aria-label="${h.stepsH}">${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></section>
 ${talk(lang)}`,
   });
@@ -206,8 +232,10 @@ ${talk(lang, chosen)}`,
     ...t.work,
     ld: [crumbs([["Massive Dynamic", `${b}/`], [t.nav.work, `${b}/work/`]])],
     body: `<section class="wrap intro"><h1>${t.work.h1}</h1><p class="lead">${t.work.lead}</p></section>
-<div class="grid">${WORK.map((w) => workTile(lang, w)).join("\n")}</div>
-<section class="wrap center smaller"><h2>${t.work.smallerH}</h2><div class="bento">${SMALLER.map((s) => `<div><h3>${s.name[lang]}</h3><p>${s.text[lang]}</p></div>`).join("")}</div>${contactButtons(lang)}</section>`,
+<nav class="chips" aria-label="${t.industries[0]}">${industries.map((c) => `<a href="#${c.key}">${c.name[lang]}</a>`).join("")}</nav>
+${industries.map((c) => `<section class="part" id="${c.key}"><div class="wrap center"><h2>${c.name[lang]}</h2><p class="lead">${c.line[lang]}</p></div>
+<div class="grid">${[...c.work.map((w) => workTile(lang, w, "h3")), ...c.small.map((w) => smallTile(lang, w, "h3"))].join("\n")}</div></section>`).join("\n")}
+<section class="wrap center closing"><h2>${t.yours[0]}</h2><p class="lead">${t.yours[1]}</p>${contactButtons(lang)}</section>`,
   });
 
   page(lang, "/contact/", {
@@ -231,7 +259,7 @@ for (const w of WORK) {
     desc: w.desc,
     both: false,
     ld: [crumbs([["Massive Dynamic", "/"], ["Work", "/work/"], [w.name, path]])],
-    body: `<article class="case"><header class="tile hero${w.dark ? " dark" : ""}"><div class="tile-text"><h1>${esc(w.name)}</h1><p>${esc(w.summary.en)}</p></div><div class="art">${w.image ? device(w.image, true) : glyph(w.icon, "orange")}</div></header>
+    body: `<article class="case"><header class="tile hero dark"><div class="tile-text"><h1>${esc(w.name)}</h1><p>${esc(w.summary.en)}</p></div><div class="art">${w.image ? device(w.image, true) : glyph(w.icon, "orange")}</div></header>
 <dl class="facts wrap">${w.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
 <div class="wrap story"><h2>${c.problem}</h2><p class="lead">${esc(w.problem)}</p></div>
 <div class="wrap story"><h2>${c.built}</h2>${list(w.built)}<p>${esc(w.note)}</p></div>

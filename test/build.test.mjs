@@ -20,6 +20,17 @@ test("styles, script and pictures carry a version, so browsers never mix old and
   for (const { file, html } of pages) assert.doesNotMatch(html, /\/(?:style\.css|site\.js|img\/[^"]+\.webp)"/, file);
 });
 
+test("every project has an industry and appears on the work page", async () => {
+  const { CATEGORIES, SMALLER, WORK } = await import("../src/work.mjs");
+  for (const lang of ["en", "am"]) {
+    const html = readFileSync(join(dist, lang === "am" ? "am/work/index.html" : "work/index.html"), "utf8");
+    for (const w of [...WORK, ...SMALLER]) {
+      assert.ok(CATEGORIES[w.category], `${w.slug ?? w.name.en} has no known industry`);
+      assert.ok(html.includes(`>${w.slug ? w.name : w.name[lang]}</h3>`), `${w.slug ?? w.name.en} is missing in ${lang}`);
+    }
+  }
+});
+
 test("every internal link, image and script exists", () => {
   for (const { file, html } of pages) {
     for (const [, target] of html.matchAll(/(?:href|src)="(\/[^"?]*)(?:\?v=[0-9a-f]{8})?"/g)) {

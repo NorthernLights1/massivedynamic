@@ -1,4 +1,5 @@
-// The SuqRx film: one phone, turned by the scroll. Bundled into public/film/film.js (see README).
+// The film on the home page: devices moved by the scroll. Bundled into public/film/film.js (see README).
+// shortcut: pictures in public/film/ keep fixed addresses, give a changed picture a new name.
 import {
   ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group,
   InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PMREMGenerator, PerspectiveCamera, PlaneGeometry,
@@ -69,6 +70,7 @@ function start() {
   key.position.set(-4, 6, 8);
   scene.add(key);
 
+  if (!renderer.getContext()) throw new Error("no WebGL");
   const images = new TextureLoader();
   const load = (name) => {
     const t = images.load(`/film/${name}.webp`, wake);
@@ -189,7 +191,7 @@ function start() {
     );
     phone.position.set(
       at(p, [[0, 0], [0.63, 0], [0.76, T(5.4, 2.5)], [0.86, T(5.4, 2.5)], [0.97, T(4.7, 2.2)]]),
-      at(p, [[0, T(0, -1.5)], [0.1, T(0, -1.3)], [0.24, T(-0.9, -0.9)], [0.36, 0], [0.63, 0], [0.76, T(-0.1, -2.1)], [0.86, T(-0.1, -2.1)], [0.97, T(-0.15, -1.6)]]),
+      at(p, [[0, T(0, -1.9)], [0.1, T(0, -1.6)], [0.24, T(-0.9, -0.9)], [0.36, 0], [0.63, 0], [0.76, T(-0.1, -2.1)], [0.86, T(-0.1, -2.1)], [0.97, T(-0.15, -1.6)]]),
       at(p, [[0, 0], [0.63, 0], [0.76, 3.2], [0.97, 3.4]]),
     );
     phone.screen.color.setScalar(at(p, [[0, 0], [0.17, 0], [0.24, 1], [0.44, 1], [0.52, 0.3], [0.62, 0.3], [0.7, 1]]));
@@ -218,10 +220,10 @@ function start() {
     shadow.material.opacity = all;
 
     // Camera: the width and height that must fit in view, and what it looks at
-    const w = at(p, [[0, 5.8], [0.24, 5.6], [0.3, 5.4], [0.41, T(3.5, 2.9)], [0.45, T(3.5, 2.9)], [0.55, 5.4], [0.63, 5.6], [0.76, T(18, 12)], [0.86, T(18, 12)], [0.97, T(26, 12.6)]]);
-    const h = at(p, [[0, T(8.6, 11.6)], [0.24, T(11, 11.6)], [0.3, T(10.6, 11.4)], [0.41, 2.9], [0.45, 2.9], [0.55, T(8.6, 11.4)], [0.63, T(8.8, 11.6)], [0.76, T(12.8, 21)], [0.86, T(12.8, 21)], [0.97, T(14.5, 24)]]);
-    const x = at(p, [[0, T(-3, 0)], [0.1, T(-3, 0)], [0.24, 0], [0.3, 0], [0.41, 0.45], [0.45, 0.45], [0.55, T(-3.3, 0)], [0.63, T(-3.3, 0)], [0.76, 0]]);
-    const y = at(p, [[0, T(0, 0.7)], [0.24, 0.8], [0.3, 0.8], [0.41, 0.55], [0.45, 0.55], [0.55, T(0.2, 1.75)], [0.63, T(0.2, 1.75)], [0.76, T(1.5, 1.6)], [0.97, T(2, 1.9)]]);
+    const w = at(p, [[0, 5.8], [0.24, 5.6], [0.3, 5.4], [0.41, T(3.5, 2.1)], [0.45, T(3.5, 2.1)], [0.55, 5.4], [0.63, 5.6], [0.76, T(18, 12)], [0.86, T(18, 12)], [0.97, T(29, 12.6)]]);
+    const h = at(p, [[0, T(8.6, 11.6)], [0.24, T(11, 11.6)], [0.3, T(10.6, 11.4)], [0.41, 2.9], [0.45, 2.9], [0.55, T(8.6, 11.4)], [0.63, T(8.8, 11.6)], [0.76, T(12.8, 21)], [0.86, T(12.8, 21)], [0.97, T(16.3, 24)]]);
+    const x = at(p, [[0, T(-3, 0)], [0.1, T(-3, 0)], [0.24, 0], [0.3, 0], [0.41, T(0.45, 0.72)], [0.45, T(0.45, 0.72)], [0.55, T(-3.3, 0)], [0.63, T(-3.3, 0)], [0.76, 0]]);
+    const y = at(p, [[0, T(0, 0.7)], [0.24, 0.8], [0.3, 0.8], [0.41, T(0.55, 0.85)], [0.45, T(0.55, 0.85)], [0.55, T(0.2, 1.75)], [0.63, T(0.2, 1.75)], [0.76, T(1.5, 1.6)], [0.97, T(2.5, 4.4)]]);
     const half = Math.tan((camera.fov * Math.PI) / 360);
     camera.position.set(x, y, Math.max(h, w / camera.aspect) / 2 / half + 0.2);
     camera.lookAt(x, y, 0);
@@ -254,7 +256,8 @@ function start() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
   function scrolled() {
-    goal = clamp(scrollY / (track.offsetHeight - innerHeight));
+    goal = clamp((scrollY - track.offsetTop) / (track.offsetHeight - innerHeight));
+    if (goal === now) return; // below the film the 3D rests
     if (now < 0) now = goal;
     wake();
   }
@@ -271,10 +274,10 @@ function start() {
       tall = camera.aspect < 0.9;
     }
     scrolled();
+    wake();
   }
   addEventListener("scroll", scrolled, { passive: true });
   addEventListener("resize", sized);
-  root.classList.add("film");
   sized();
 }
 

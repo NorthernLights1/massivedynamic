@@ -33,14 +33,13 @@ assets, learning). **Third:** cloud and IT support.
 
 ## Look
 
-Third version. The owner asked for a site based on apple.com and rejected two that only borrowed effects from it.
+The home page opens with a scroll-driven 3D film in the manner of an Apple product page: black room, one device at a time,
+one short sentence at a time, ending on white with several devices together. The film presents the company; SuqRx and
+ServePoint are examples in it, not the whole portfolio.
 
-- **Structure:** apple.com's home page. Full-width tiles, then a two-column grid with thin white gaps. Each tile is a
-  name, one line, one or two pill buttons and the product.
-- **Product first:** real screens in drawn devices, never invented ones. A system without a screenshot gets an app icon.
-- **Colour:** `#f5f5f7`, white and black. Cobalt `#1B59F8` from the brand sheet for links and buttons only.
-- **Type:** the system font on Apple devices, Inter elsewhere, Noto Sans Ethiopic for Amharic.
-- **Motion:** the laptop opens once on arrival and products settle in. Nothing follows the scroll.
+Below it, work is grouped by industry (`CATEGORIES` in `src/work.mjs`), with a last tile for the visitor's own industry,
+then services, steps and contact. `/work/` uses the same industries. Without 3D or with reduced motion, the film becomes
+ordinary sections with pictures.
 
 ## Calls made by the builder
 
