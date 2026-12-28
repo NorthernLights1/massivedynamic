@@ -1,7 +1,7 @@
 // All page text that exists in both languages. Portfolio text is in work.mjs.
 export const T = {
   en: {
-    nav: { services: "Services", work: "Work", contact: "Contact", menu: "Main menu" },
+    nav: { services: "Services", work: "Work", contact: "Contact", menu: "Menu" },
     skip: "Skip to content",
     call: "Call",
     whatsapp: "WhatsApp",
@@ -15,7 +15,10 @@ export const T = {
       title: "Software company in Ethiopia: custom software and ERP",
       desc: "Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563.",
       h1: "Your business has outgrown its paper",
-      lead: "We are a software company in Ethiopia. We design software around the way you work, and set up ready-made systems like ERP when those fit better.",
+      lead: "We design custom software for companies in Ethiopia, and set up ready-made systems like ERP when those fit better.",
+      after: "Now it fits in your hand",
+      say: "Some work needs software made for it. Some work needs a good system, set up properly. We do both, and we tell you which one you need.",
+      phone: { today: "Today", sales: "Sales", total: "48,250 birr", rows: [["Consignment", "Due in 14 days", "185 items"], ["Hana Tesfaye", "Card found", "No. 1204"], ["Table 7", "Kaleb, 6 drinks", "2,130 birr"]] },
       waysH: "Build it, or buy it and set it up well",
       ways: [
         ["custom-software-development-ethiopia", "Custom software", "For work that no package handles properly. We design it with the people who will use it, in your office, and it can work without internet.", "How custom projects work"],
@@ -143,6 +146,16 @@ export const T = {
       lead: "Screens show sample data. We name clients only with their permission.",
       smallerH: "Smaller projects",
     },
+    pick: {
+      h: "Switch on what you need. Leave the rest for later.",
+      lead: "Ready-made systems come in parts. Try it: which would help you first?",
+      items: [["Accounts", "Income, costs and tax"], ["Stock", "What you have, and where"], ["Payroll", "Salaries and attendance"], ["Purchasing", "Orders and suppliers"], ["Assets", "Equipment and who has it"], ["Training", "Courses for your staff"]],
+      none: "Pick one to start.",
+      few: "A good first step.",
+      many: "That is a lot at once. We would start with two of these.",
+      ask: "Ask about this on WhatsApp",
+      text: "Hello, we are interested in:",
+    },
     caseLabels: { problem: "The problem", built: "What we built", back: "All our work", cta: "Need something like this?" },
     contact: {
       title: "Contact Massive Dynamic, Ethiopia",
@@ -164,7 +177,7 @@ export const T = {
   },
 
   am: {
-    nav: { services: "አገልግሎቶች", work: "ሥራዎቻችን", contact: "ያግኙን", menu: "ዋና ማውጫ" },
+    nav: { services: "አገልግሎቶች", work: "ሥራዎቻችን", contact: "ያግኙን", menu: "ማውጫ" },
     skip: "ወደ ይዘቱ ይሂዱ",
     call: "ይደውሉ",
     whatsapp: "WhatsApp",
@@ -178,7 +191,10 @@ export const T = {
       title: "የሶፍትዌር ድርጅት በኢትዮጵያ፦ ሶፍትዌር ሥራ እና ERP",
       desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፤ ERP፣ የሂሳብ እና የሰው ኃይል ሲስተሞችን ይተክላል። ይደውሉ ወይም በWhatsApp ይጻፉ፦ +251 966 923 563",
       h1: "ሥራዎ ከወረቀት በላይ አድጓል",
-      lead: "በኢትዮጵያ የምንገኝ የሶፍትዌር ድርጅት ነን። ለአሠራርዎ የሚስማማ ሶፍትዌር እንሠራለን፤ እንደ ERP ያሉ ዝግጁ ሲስተሞች የተሻሉ ሲሆኑ ደግሞ እነሱን እንተክላለን።",
+      lead: "በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር እንሠራለን፤ እንደ ERP ያሉ ዝግጁ ሲስተሞች የተሻሉ ሲሆኑ ደግሞ እነሱን እንተክላለን።",
+      after: "አሁን በእጅዎ ውስጥ ነው",
+      say: "አንዳንዱ ሥራ ለእሱ ተብሎ የተሠራ ሶፍትዌር ይፈልጋል። ሌላው በትክክል የተተከለ ዝግጁ ሲስተም ይበቃዋል። ሁለቱንም እንሠራለን፤ የትኛው እንደሚያስፈልግዎትም እንነግርዎታለን።",
+      phone: { today: "ዛሬ", sales: "ሽያጭ", total: "48,250 ብር", rows: [["የአደራ ዕቃ", "በ14 ቀን ይከፈላል", "185 ዕቃ"], ["ሃና ተስፋዬ", "ካርዱ ተገኝቷል", "ቁ. 1204"], ["ጠረጴዛ 7", "ካሌብ፣ 6 መጠጥ", "2,130 ብር"]] },
       waysH: "አዲስ መሥራት፣ ወይም ዝግጁውን በትክክል መትከል",
       ways: [
         ["custom-software-development-ethiopia", "ለድርጅትዎ የሚሠራ ሶፍትዌር", "ዝግጁ ሲስተሞች በትክክል ለማይሸፍኑት ሥራ። ከሚጠቀሙበት ሰዎች ጋር ሆነን እንነድፈዋለን፤ ያለ ኢንተርኔትም መሥራት ይችላል።", "እንዴት እንደምንሠራ"],
@@ -305,6 +321,16 @@ export const T = {
       h1: "ሥራዎቻችን",
       lead: "በምስሎቹ ላይ ያለው መረጃ ለማሳያ የተዘጋጀ ነው። የደንበኞችን ስም የምንጠቅሰው በፈቃዳቸው ብቻ ነው።",
       smallerH: "አነስተኛ ሥራዎች",
+    },
+    pick: {
+      h: "የሚያስፈልግዎትን ያብሩ። ሌላው ይቆይ።",
+      lead: "ዝግጁ ሲስተሞች በክፍል የተከፋፈሉ ናቸው። ይሞክሩት፦ መጀመሪያ የትኛው ይጠቅምዎታል?",
+      items: [["ሂሳብ", "ገቢ፣ ወጪ እና ግብር"], ["ክምችት", "ምን እንዳለ እና የት እንዳለ"], ["ደመወዝ", "ደመወዝ እና የሥራ ሰዓት"], ["ግዢ", "ትዕዛዞች እና አቅራቢዎች"], ["ንብረት", "መሣሪያዎች እና ማን እንደያዛቸው"], ["ሥልጠና", "ለሠራተኞችዎ ትምህርት"]],
+      none: "ለመጀመር አንድ ይምረጡ።",
+      few: "ጥሩ ጅምር ነው።",
+      many: "በአንድ ጊዜ ብዙ ነው። ከእነዚህ በሁለቱ እንጀምር ነበር።",
+      ask: "ስለዚህ በWhatsApp ይጠይቁ",
+      text: "ሰላም፣ ስለዚህ ማወቅ እንፈልጋለን፦",
     },
     contact: {
       title: "ማሲቭ ዳይናሚክን ያግኙ",

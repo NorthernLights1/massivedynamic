@@ -3,6 +3,7 @@
 export const WORK = [
   {
     slug: "suqrx-pharmacy-stock-app",
+    world: "violet",
     name: "SuqRx",
     kind: { en: "Pharmacy stock and sales app", am: "የመድኃኒት ቤት ክምችትና ሽያጭ መተግበሪያ" },
     summary: {
@@ -25,6 +26,7 @@ export const WORK = [
   },
   {
     slug: "clinic-patient-card-system",
+    world: "teal",
     name: "Clinic card system",
     kind: { en: "Patient records for a clinic", am: "ለክሊኒክ የታካሚ ካርድ ሲስተም" },
     summary: {
@@ -43,10 +45,11 @@ export const WORK = [
       "Import from Excel, so existing lists did not need retyping.",
     ],
     note: "It installs from a USB drive on a computer that has never been online.",
-    image: { file: "clinic", w: 1280, h: 800, alt: "Patient list with card numbers, names, ages and cities, and a search box above" },
+    image: { file: "clinic", w: 1280, h: 1248, alt: "Patient list with card numbers, names, ages and cities, and a search box above" },
   },
   {
     slug: "servepoint-bar-restaurant-pos",
+    world: "amber",
     name: "ServePoint",
     kind: { en: "Point of sale for bars and clubs", am: "ለባር እና ክለብ የሽያጭ ሲስተም" },
     summary: {
@@ -65,10 +68,11 @@ export const WORK = [
       "Prices, items and recipes the owner can edit.",
     ],
     note: "The system separates two moments that paper mixes up: the customer paying the waiter, and the waiter paying the cashier.",
-    image: { file: "servepoint", w: 1280, h: 960, alt: "Till screen listing open tables with the waiter's name and running total in birr" },
+    image: { file: "servepoint", w: 1380, h: 814, alt: "Till screen listing open tables with the waiter's name and running total in birr" },
   },
   {
     slug: "pharmacy-wholesale-system",
+    world: "pink",
     name: "Pharmacy wholesale system",
     kind: { en: "Stock, credit and consignment for a wholesaler", am: "ለመድኃኒት ጅምላ አከፋፋይ የክምችትና የብድር ሲስተም" },
     summary: {
@@ -91,6 +95,7 @@ export const WORK = [
   },
   {
     slug: "real-time-bingo-platform",
+    world: "green",
     name: "Bingo platform",
     kind: { en: "Real-time game with wallet and payments", am: "የቀጥታ ጨዋታ ከዋሌት እና ክፍያ ጋር" },
     summary: {

@@ -33,13 +33,14 @@ assets, learning). **Third:** cloud and IT support.
 
 ## Look
 
-The projects share one theme: each takes over from a paper record. The page is built from that.
+Second version, after the owner found the first too plain. References: Apple, Stripe, Linear, Airbnb, Notion.
 
-- **Signature:** a stack of the paper records the software replaces (clinic card, bar slip, consignment note), drawn in HTML.
-- **Colour:** carbon-copy receipt books and stamp ink. Ink `#1c1650`, stamp violet `#4a2fbd`, white `#ffffff`,
-  copy pink `#ffd3de`, copy yellow `#ffe98f`, copy blue `#cfe4ff`.
-- **Type:** Archivo (one family, narrow bold for headings) and Noto Sans Ethiopic for Amharic. Self-hosted.
-- **Layout:** left aligned, few boxes, colour used in large flat sheets. No scroll animation.
+- **Signature:** the opening scene. Paper records fly into a phone as the visitor scrolls, and each becomes a row.
+- **Work:** full cards, one colour world per project, that stack over each other.
+- **ERP:** real switches that write the WhatsApp message.
+- **Type:** Inter, tight and large; Noto Sans Ethiopic for Amharic. Self-hosted.
+- **Motion:** `public/site.js` sets one number per scene, `src/style.css` moves things with it. Only transform and
+  opacity. With reduced motion or no script the pages are still and complete.
 
 ## Calls made by the builder
 

@@ -60,17 +60,20 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:locale" content="${lang === "am" ? "am_ET" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4a2fbd">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "archivo"}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="${b}/">Massive Dynamic</a>
-<nav aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a></nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t.nav.menu}</button>
+<nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a></nav>
 <a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a>
 </div></header>
 <main id="main">
@@ -106,7 +109,7 @@ function form(lang, chosen) {
 <p class="wide"><label for="f-message">${f.message}</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea></p>
 <p class="wide actions"><button class="btn">${f.send}</button> <button class="btn quiet" type="button" data-send-wa hidden>${f.wa}</button></p>
 <p class="wide small">${f.privacy}</p>
-</form><script src="/form.js" defer></script>`;
+</form>`;
 }
 
 const contactButtons = (lang) =>
@@ -117,21 +120,42 @@ const papers = {
   card: `<div class="paper card"><b>Patient card</b><span class="no">No. 1204</span><dl><dt>Name</dt><dd>Hana Tesfaye</dd><dt>Phone</dt><dd>0900 000 010</dd><dt>City</dt><dd>Mekelle</dd></dl></div>`,
   slip: `<div class="paper slip"><b>Bar slip</b><span class="no">BR-00412</span><table><tr><td>2</td><td>Lager beer</td></tr><tr><td>1</td><td>Ambo</td></tr><tr><td>3</td><td>Macchiato</td></tr></table><p>Table 7, Kaleb</p></div>`,
   consignment: `<div class="paper note"><b>Consignment note</b><span class="no">CN-0087</span><table><tr><th>Item</th><th>Expiry</th><th>Qty</th></tr><tr><td>Amoxicillin 500 mg</td><td>06/2027</td><td>40</td></tr><tr><td>Paracetamol 500 mg</td><td>11/2027</td><td>120</td></tr><tr><td>Exam gloves, M</td><td></td><td>25</td></tr></table></div>`,
-  ledger: `<div class="paper card"><b>Stock ledger</b><span class="no">Page 31</span><table><tr><th>Item</th><th>In</th><th>Out</th><th>Expiry</th></tr><tr><td>Amoxicillin</td><td>60</td><td>42</td><td>02/2027</td></tr><tr><td>ORS sachets</td><td>200</td><td>155</td><td>09/2027</td></tr><tr><td>Ibuprofen</td><td>90</td><td>31</td><td>04/2027</td></tr></table></div>`,
+  ledger: `<div class="paper card"><b>Stock ledger</b><span class="no">Page 31</span><table><tr><th>Item</th><th>In</th><th>Out</th><th>Expiry</th></tr><tr><td>Ibuprofen</td><td>90</td><td>31</td><td>04/2027</td></tr><tr><td>Amoxicillin</td><td>60</td><td>42</td><td><mark>02/2027</mark></td></tr><tr><td>ORS sachets</td><td>200</td><td>155</td><td>09/2027</td></tr></table></div>`,
 };
-const stamp = `<div class="stamp" lang="am">ተመዝግቧል</div>`;
+
+// The opening scene: each paper flies into the phone and becomes one row.
+const phone = (p) => `<div class="device"><div class="screen"><p class="day">${p.today}</p>
+<div class="total"><span>${p.sales}</span><b>${p.total}</b><i class="bars">${[38, 52, 44, 66, 58, 81, 100].map((h) => `<i style="--h:${h}%"></i>`).join("")}</i></div>
+${p.rows.map(([a, c, d], i) => `<div class="row r${i + 1}"><i></i><span><b>${a}</b>${c}</span><em>${d}</em></div>`).join("")}</div></div>`;
 
 const caseLink = (lang, w) => `/work/${w.slug}/`;
-const picture = (w, eager) =>
-  w.image
-    ? `<img src="/img/${w.image.file}.webp" width="${w.image.w}" height="${w.image.h}" alt="${esc(w.image.alt)}"${eager ? "" : ' loading="lazy"'}>`
-    : `<div aria-hidden="true">${papers[w.paper]}</div>`;
+const picture = (w, eager) => {
+  if (!w.image) return `<div class="visual drawn" aria-hidden="true">${papers[w.paper]}</div>`;
+  const img = `<img src="/img/${w.image.file}.webp" width="${w.image.w}" height="${w.image.h}" alt="${esc(w.image.alt)}"${eager ? "" : ' loading="lazy"'}>`;
+  return `<div class="visual">${w.image.phone ? `<div class="device">${img}</div>` : `<div class="window">${img}</div>`}</div>`;
+};
 
-const workItem = (lang, w) => `<article class="work">
-<div class="shot${w.image?.phone ? " phone" : ""}${w.image ? "" : " drawn"}">${picture(w)}</div>
-<div><h3><a href="${caseLink(lang, w)}">${esc(w.name)}</a></h3><p class="kind">${esc(w.kind[lang])}</p><p>${esc(w.summary[lang])}</p>
-<p><a href="${caseLink(lang, w)}" aria-label="${T[lang].readCase}: ${esc(w.name)}">${T[lang].readCase}</a> ${T[lang].englishOnly}</p></div>
-</article>`;
+const sheet = (lang, w, tag = "h3") => `<article class="sheet ${w.world}"><div class="sheet-text">
+<p class="kind">${esc(w.kind[lang])}</p><${tag}>${esc(w.name)}</${tag}><p>${esc(w.summary[lang])}</p>
+<p><a class="btn" href="${caseLink(lang, w)}" aria-label="${T[lang].readCase}: ${esc(w.name)}">${T[lang].readCase}</a>${T[lang].englishOnly ? ` <small>${T[lang].englishOnly}</small>` : ""}</p></div>${picture(w)}</article>`;
+
+const icons = [
+  "M5 20V10M12 20V4M19 20v-7",
+  "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",
+  "M4 7h16v11H4zM4 11h16M8 15h3",
+  "M4 5h2l2 10h10l2-7H7M9 19h.01M17 19h.01",
+  "M4 5h16v11H4zM9 20h6M12 16v4",
+  "M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5",
+];
+const picker = (lang) => {
+  const k = T[lang].pick;
+  return `<section class="picker" data-wa="${WHATSAPP}" data-text="${esc(k.text)}" data-none="${esc(k.none)}" data-few="${esc(k.few)}" data-many="${esc(k.many)}"><div class="wrap">
+<h2>${k.h}</h2><p class="lead">${k.lead}</p>
+<div class="tiles">${k.items.map(([name, text], i) => `<label class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><input type="checkbox" role="switch" value="${esc(name)}"${i < 2 ? " checked" : ""}><b>${name}</b><span>${text}</span></label>`).join("")}</div>
+<p class="verdict"><span aria-live="polite">${k.few}</span> <a class="btn" href="${WHATSAPP}">${k.ask}</a></p></div></section>`;
+};
+
+const talk = (lang, chosen, tag = "h2") => `<section class="talk"><div class="wrap"><div><${tag}>${tag === "h1" ? T[lang].contact.h1 : T[lang].home.contactH}</${tag}><p class="lead">${T[lang].contact.lead}</p>${contactButtons(lang)}</div>${form(lang, chosen)}</div></section>`;
 
 const crumbs = (items) => ({
   "@context": "https://schema.org",
@@ -147,18 +171,20 @@ for (const lang of ["en", "am"]) {
   page(lang, "/", {
     ...h,
     ld: [business],
-    body: `<section class="hero"><div class="wrap">
-<div><h1>${h.h1}</h1><p class="lead">${h.lead}</p>${contactButtons(lang)}<p><a href="${b}/contact/">${t.quote}</a></p></div>
-<div class="stack" aria-hidden="true">${papers.consignment}${papers.card}${papers.slip}${stamp}</div>
+    body: `<section class="hero" data-scene><div class="stage">
+<div class="hero-copy"><h1>${h.h1}</h1><p class="lead">${h.lead}</p><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p></div>
+<p class="hero-after">${h.after}</p>
+<div class="props" aria-hidden="true">${phone(h.phone)}${papers.consignment}${papers.card}${papers.slip}</div>
 </div></section>
-<section class="wrap" id="services"><h2>${h.waysH}</h2>
-<div class="ways">${h.ways.map(([slug, name, text, link]) => `<div><h3>${name}</h3><p>${text}</p><p><a href="${b}/services/${slug}/">${link}</a></p></div>`).join("")}</div>
-<p class="also"><strong>${h.waysNote[0]}</strong> ${h.waysNote[1]} <a href="${b}/services/cloud-it-support-ethiopia/">${h.waysNote[2]}</a></p></section>
-<section class="wrap"><h2>${h.workH}</h2><p class="lead">${h.workLead}</p>
-${WORK.slice(0, 3).map((w) => workItem(lang, w)).join("\n")}
-<p><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></section>
-<section class="steps"><div class="wrap"><h2>${h.stepsH}</h2><ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></div></section>
-<section class="wrap talk"><div><h2>${h.contactH}</h2><p>${t.contact.lead}</p>${contactButtons(lang)}</div>${form(lang)}</section>`,
+<section class="wrap" id="services"><h2 class="say" data-read>${h.say.split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</h2>
+<div class="ways">${h.ways.map(([slug, name, text, link]) => `<a class="rise" href="${b}/services/${slug}/"><h3>${name}</h3><p>${text}</p><span class="more">${link}</span></a>`).join("")}
+<a class="rise wide" href="${b}/services/cloud-it-support-ethiopia/"><h3>${h.waysNote[2]}</h3><p>${h.waysNote[0]} ${h.waysNote[1]}</p></a></div></section>
+<section class="works"><div class="wrap"><h2>${h.workH}</h2><p class="lead">${h.workLead}</p></div>
+<div class="stack">${WORK.map((w) => sheet(lang, w)).join("\n")}</div>
+<p class="wrap center"><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></section>
+${picker(lang)}
+<section class="wrap steps"><h2>${h.stepsH}</h2><ol data-read>${h.steps.map(([a, c]) => `<li class="rise"><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></section>
+${talk(lang)}`,
   });
 
   for (const [slug, s] of Object.entries(t.services)) {
@@ -171,11 +197,11 @@ ${WORK.slice(0, 3).map((w) => workItem(lang, w)).join("\n")}
         crumbs([["Massive Dynamic", `${b}/`], [s.name, `${b}${path}`]]),
       ],
       body: `<section class="wrap intro"><h1>${s.h1}</h1><p class="lead">${s.lead}</p>${contactButtons(lang)}</section>
-<section class="wrap cols">${s.sections.map(([title, items]) => `<div><h2>${title}</h2>${list(items)}</div>`).join("")}</section>
-${s.after ? `<section class="wrap"><p class="lead">${s.after}</p></section>` : ""}
-<section class="wrap"><h2>${h.workH}</h2>${s.related.map((r) => workItem(lang, WORK.find((w) => w.slug === r))).join("\n")}</section>
-<section class="wrap faq"><h2>${s.faqH}</h2>${s.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("")}</section>
-<section class="wrap talk"><div><h2>${h.contactH}</h2><p>${t.contact.lead}</p></div>${form(lang, chosen)}</section>`,
+<section class="wrap bento">${s.sections.map(([title, items]) => `<div class="rise"><h2>${title}</h2>${list(items)}</div>`).join("")}${s.after ? `<p class="lead wide rise">${s.after}</p>` : ""}</section>
+${chosen === "erp" ? picker(lang) : ""}
+<section class="works"><div class="wrap"><h2>${h.workH}</h2></div><div class="grid">${s.related.map((r) => sheet(lang, WORK.find((w) => w.slug === r))).join("\n")}</div></section>
+<section class="wrap faq"><h2>${s.faqH}</h2>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>
+${talk(lang, chosen)}`,
     });
   }
 
@@ -183,14 +209,14 @@ ${s.after ? `<section class="wrap"><p class="lead">${s.after}</p></section>` : "
     ...t.work,
     ld: [crumbs([["Massive Dynamic", `${b}/`], [t.nav.work, `${b}/work/`]])],
     body: `<section class="wrap intro"><h1>${t.work.h1}</h1><p class="lead">${t.work.lead}</p></section>
-<section class="wrap">${WORK.map((w) => workItem(lang, w).replaceAll("h3>", "h2>")).join("\n")}</section>
-<section class="wrap"><h2>${t.work.smallerH}</h2><div class="cols">${SMALLER.map((s) => `<div><h3>${s.name[lang]}</h3><p>${s.text[lang]}</p></div>`).join("")}</div>${contactButtons(lang)}</section>`,
+<section class="works"><div class="grid">${WORK.map((w) => sheet(lang, w, "h2")).join("\n")}</div></section>
+<section class="wrap"><h2>${t.work.smallerH}</h2><div class="bento">${SMALLER.map((s) => `<div class="rise"><h3>${s.name[lang]}</h3><p>${s.text[lang]}</p></div>`).join("")}</div>${contactButtons(lang)}</section>`,
   });
 
   page(lang, "/contact/", {
     ...t.contact,
     ld: [business],
-    body: `<section class="wrap talk intro"><div><h1>${t.contact.h1}</h1><p class="lead">${t.contact.lead}</p>${contactButtons(lang)}</div>${form(lang)}</section>`,
+    body: talk(lang, undefined, "h1"),
   });
 
   page(lang, "/contact/sent/", {
@@ -208,11 +234,11 @@ for (const w of WORK) {
     desc: w.desc,
     both: false,
     ld: [crumbs([["Massive Dynamic", "/"], ["Work", "/work/"], [w.name, path]])],
-    body: `<article class="wrap case"><p><a href="/work/">${c.back}</a></p><h1>${esc(w.name)}</h1><p class="lead">${esc(w.kind.en)}. ${esc(w.summary.en)}</p>
-<div class="case-top"><div class="shot${w.image?.phone ? " phone" : ""}${w.image ? "" : " drawn"}">${picture(w, true)}</div>
-<dl class="facts">${w.facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
-<h2>${c.problem}</h2><p>${esc(w.problem)}</p><h2>${c.built}</h2>${list(w.built)}<p>${esc(w.note)}</p>
-<h2>${c.cta}</h2>${contactButtons("en")}<p><a href="/contact/">${T.en.quote}</a></p></article>`,
+    body: `<article class="case"><header class="sheet ${w.world}"><div class="sheet-text"><p class="kind">${esc(w.kind.en)}</p><h1>${esc(w.name)}</h1><p>${esc(w.summary.en)}</p></div>${picture(w, true)}</header>
+<dl class="facts wrap">${w.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+<div class="wrap story"><h2>${c.problem}</h2><p class="lead">${esc(w.problem)}</p></div>
+<div class="wrap story"><h2>${c.built}</h2>${list(w.built)}<p>${esc(w.note)}</p></div>
+<div class="wrap story end"><h2>${c.cta}</h2>${contactButtons("en")}<p><a href="/contact/">${T.en.quote}</a></p><p><a href="/work/">${c.back}</a></p></div></article>`,
   });
 }
 
