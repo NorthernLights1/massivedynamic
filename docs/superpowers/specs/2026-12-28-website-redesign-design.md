@@ -33,15 +33,14 @@ assets, learning). **Third:** cloud and IT support.
 
 ## Look
 
-Second version, after the owner found the first too plain. References: Apple, Stripe, Linear, Airbnb, Notion.
+Third version. The owner asked for a site based on apple.com and rejected two that only borrowed effects from it.
 
-- **Signature:** the opening scene. Paper records fly into a phone as the visitor scrolls, and each becomes a row.
-- **Work:** full cards, one colour world per project, that stack over each other.
-- **ERP:** real switches that write the WhatsApp message.
-- **Brand:** the owner's logo sheet: cyan `#00F0FF`, cobalt `#1B59F8`, indigo `#3B1B99`, navy `#0B132B`.
-- **Type:** Inter, tight and large; Noto Sans Ethiopic for Amharic. Self-hosted.
-- **Motion:** `public/site.js` sets one number per scene, `src/style.css` moves things with it. Only transform and
-  opacity. With reduced motion or no script the pages are still and complete.
+- **Structure:** apple.com's home page. Full-width tiles, then a two-column grid with thin white gaps. Each tile is a
+  name, one line, one or two pill buttons and the product.
+- **Product first:** real screens in drawn devices, never invented ones. A system without a screenshot gets an app icon.
+- **Colour:** `#f5f5f7`, white and black. Cobalt `#1B59F8` from the brand sheet for links and buttons only.
+- **Type:** the system font on Apple devices, Inter elsewhere, Noto Sans Ethiopic for Amharic.
+- **Motion:** the laptop opens once on arrival and products settle in. Nothing follows the scroll.
 
 ## Calls made by the builder
 

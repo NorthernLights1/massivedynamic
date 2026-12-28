@@ -18,47 +18,7 @@ addEventListener("keydown", (e) => {
   }
 });
 
-// Scroll sets one number from 0 to 1 per scene; style.css turns it into movement.
-const scene = document.querySelector("[data-scene]");
-const reads = [...document.querySelectorAll("[data-read]")];
-const cards = [...document.querySelectorAll(".stack .sheet")];
-for (const el of reads) el.style.setProperty("--n", el.children.length);
-let queued = false;
-function draw() {
-  queued = false;
-  const vh = innerHeight;
-  let sceneOn = false;
-  if (scene) {
-    const box = scene.getBoundingClientRect();
-    const p = clamp(-box.top / Math.max(1, box.height - vh));
-    if (!calm) scene.style.setProperty("--p", p.toFixed(4));
-    sceneOn = calm ? scrollY < vh * 0.35 : box.bottom > vh * 1.02; // the bar would cover the phone
-  }
-  root.classList.toggle("bar-off", sceneOn);
-  if (calm) return;
-  const boxes = reads.map((el) => el.getBoundingClientRect());
-  const tops = cards.map((el) => el.offsetTop);
-  const stackTop = cards.length ? cards[0].parentElement.getBoundingClientRect().top : 0;
-  reads.forEach((el, i) => el.style.setProperty("--p", clamp((vh * 0.85 - boxes[i].top) / (boxes[i].height + vh * 0.3)).toFixed(3)));
-  if (stackTop < vh && cards.length) {
-    // offsetTop of a stuck card moves with the scroll, so the distance to the next card says how covered it is.
-    cards.forEach((el, i) => {
-      const covered = i + 1 < cards.length ? clamp(1 - (tops[i + 1] - tops[i]) / el.offsetHeight) : 0;
-      el.style.setProperty("--c", covered.toFixed(3));
-    });
-  }
-}
-const queue = () => {
-  if (!queued) {
-    queued = true;
-    requestAnimationFrame(draw);
-  }
-};
-addEventListener("scroll", queue, { passive: true });
-addEventListener("resize", queue);
-draw();
-
-// Blocks rise once as they come into view
+// Products settle into place once, as they come into view
 if (!calm && "IntersectionObserver" in window) {
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -67,7 +27,7 @@ if (!calm && "IntersectionObserver" in window) {
       seen.unobserve(e.target);
     }
   }, { rootMargin: "0px 0px -8% 0px" });
-  for (const el of document.querySelectorAll(".rise")) {
+  for (const el of document.querySelectorAll(".tile .art")) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add("wait");
     seen.observe(el);

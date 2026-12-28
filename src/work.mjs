@@ -3,7 +3,7 @@
 export const WORK = [
   {
     slug: "suqrx-pharmacy-stock-app",
-    world: "blue",
+    line: { en: "Know what expires before it does.", am: "ጊዜው ከማለፉ በፊት ይወቁ።" },
     name: "SuqRx",
     kind: { en: "Pharmacy stock and sales app", am: "የመድኃኒት ቤት ክምችትና ሽያጭ መተግበሪያ" },
     summary: {
@@ -22,11 +22,11 @@ export const WORK = [
       "Everything works offline.",
     ],
     note: "Stock levels are always worked out from the full history of deliveries and sales, so a number on screen can be traced back to where it came from.",
-    paper: "ledger",
+    image: { file: "suqrx", w: 720, h: 1427, alt: "SuqRx home screen with today's takings, sales, and products expired or expiring soon", device: "phone" },
   },
   {
     slug: "clinic-patient-card-system",
-    world: "teal",
+    line: { en: "Lost the card? Search the name.", am: "ካርዱ ጠፋ? በስም ይፈልጉ።" },
     name: "Clinic card system",
     kind: { en: "Patient records for a clinic", am: "ለክሊኒክ የታካሚ ካርድ ሲስተም" },
     summary: {
@@ -45,11 +45,11 @@ export const WORK = [
       "Import from Excel, so existing lists did not need retyping.",
     ],
     note: "It installs from a USB drive on a computer that has never been online.",
-    image: { file: "clinic", w: 1280, h: 1248, alt: "Patient list with card numbers, names, ages and cities, and a search box above" },
+    image: { file: "clinic", w: 1280, h: 1248, alt: "Patient list with card numbers, names, ages and cities, and a search box above", device: "tablet" },
   },
   {
     slug: "servepoint-bar-restaurant-pos",
-    world: "amber",
+    line: { en: "Every order, down to the last birr.", am: "እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።" },
     name: "ServePoint",
     kind: { en: "Point of sale for bars and clubs", am: "ለባር እና ክለብ የሽያጭ ሲስተም" },
     summary: {
@@ -68,11 +68,11 @@ export const WORK = [
       "Prices, items and recipes the owner can edit.",
     ],
     note: "The system separates two moments that paper mixes up: the customer paying the waiter, and the waiter paying the cashier.",
-    image: { file: "servepoint", w: 1380, h: 814, alt: "Till screen listing open tables with the waiter's name and running total in birr" },
+    image: { file: "servepoint", w: 1520, h: 870, alt: "Till screen listing open tables with the waiter's name and running total in birr", device: "laptop" },
   },
   {
     slug: "pharmacy-wholesale-system",
-    world: "pink",
+    line: { en: "Cash, credit and consignment in one place.", am: "ጥሬ ገንዘብ፣ ዱቤ እና አደራ በአንድ ቦታ።" },
     name: "Pharmacy wholesale system",
     kind: { en: "Stock, credit and consignment for a wholesaler", am: "ለመድኃኒት ጅምላ አከፋፋይ የክምችትና የብድር ሲስተም" },
     summary: {
@@ -91,11 +91,12 @@ export const WORK = [
       "Tax worked out at the point each sale becomes final.",
     ],
     note: "Ready-made packages did not match how consignment works here, which is the kind of case where custom software earns its cost.",
-    paper: "consignment",
+    icon: 1,
   },
   {
     slug: "real-time-bingo-platform",
-    world: "green",
+    line: { en: "Live rounds. Draws anyone can check.", am: "ቀጥታ ጨዋታ። ሊረጋገጥ የሚችል ዕጣ።" },
+    dark: true,
     name: "Bingo platform",
     kind: { en: "Real-time game with wallet and payments", am: "የቀጥታ ጨዋታ ከዋሌት እና ክፍያ ጋር" },
     summary: {
@@ -114,7 +115,7 @@ export const WORK = [
       "Screens for the operator to run rooms and review payments.",
     ],
     note: "The same approach to balances suits any business that holds customers' money: savings groups, wallets, prepaid services.",
-    image: { file: "bingo", w: 540, h: 1170, alt: "Phone screen of a live bingo round with the numbers called and two player cards", phone: true },
+    image: { file: "bingo", w: 540, h: 1170, alt: "Phone screen of a live bingo round with the numbers called and two player cards", device: "phone" },
   },
 ];
 
