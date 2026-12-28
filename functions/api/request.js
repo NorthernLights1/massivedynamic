@@ -105,7 +105,7 @@ export async function onRequestPost({ request, env }) {
     // Keep the link short enough for every browser; the visitor can add the rest in the chat.
     const text = `${name}, ${phoneRaw}\n${service[lang]}\n${budget[lang]}\n\n${[...message].slice(0, 500).join("")}`;
     return page(
-      502,
+      500, // not 502: Cloudflare replaces 502 pages with its own, hiding the WhatsApp link
       lang,
       t.failed,
       t.failedBody,

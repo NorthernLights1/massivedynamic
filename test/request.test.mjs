@@ -79,7 +79,7 @@ test("when email fails the visitor is told and gets a WhatsApp link with the mes
     if (fetch) globalThis.fetch = fetch;
     const res = await post({ ...good, name: "<script>x</script>", message: "ሰላም" + "😀".repeat(600) }, { environment });
     const html = await res.text();
-    assert.equal(res.status, 502);
+    assert.equal(res.status, 500);
     assert.match(html, /was not sent/);
     assert.doesNotMatch(html, /<script/);
     const link = html.match(/https:\/\/wa\.me\/251966923563\?text=([^"]+)/)[1];
