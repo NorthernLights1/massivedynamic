@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalisePhone } from "./functions/api/request.js";
 import { T } from "./src/content.mjs";
 import { CATEGORIES, SMALLER, WORK } from "./src/work.mjs";
 import { BUDGETS, PHONE, PHONE_LABEL, SERVICES, SITE, WHATSAPP, esc } from "./src/site.mjs";
@@ -12,6 +13,8 @@ const dist = join(root, "dist");
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, "public"), dist, { recursive: true });
 cpSync(join(root, "src/style.css"), join(dist, "style.css"));
+// The form checks phone numbers with the same rule as the server.
+writeFileSync(join(dist, "site.js"), `${normalisePhone}\n${readFileSync(join(root, "public/site.js"), "utf8")}`);
 
 // Browsers keep these files for hours, so the address changes whenever the content does.
 const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
@@ -50,7 +53,7 @@ function page(lang, path, { title, desc, body, ld = [], both = true, index = tru
     .map(([k, href]) => `<a href="${href}"${href === `${b}${path}` ? ' aria-current="page"' : ""}>${t.nav[k]}</a>`)
     .join("");
   const html = `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${film ? ' data-film="/film/film.js"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,10 +72,9 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? [] : ["film"])' : ""})</script>
+<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"])' : ""})</script>
 <link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>${film ? `
-<script src="/film/film.js" type="module" onerror="document.documentElement.classList.remove('film')"></script>` : ""}
+<script src="/site.js" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
@@ -109,7 +111,7 @@ function form(lang, chosen) {
 <input type="hidden" name="lang" value="${lang}">
 <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">${f.name}</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></p>
-<p><label for="f-phone">${f.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" required></p>
+<p><label for="f-phone">${f.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" aria-describedby="f-phone-error" required><span class="error" id="f-phone-error" role="alert" data-text="${esc(f.phoneError)}"></span></p>
 <p><label for="f-service">${f.service}</label><select id="f-service" name="service">${services}</select></p>
 <p><label for="f-budget">${f.budget}</label><select id="f-budget" name="budget">${options(BUDGETS, lang)}</select></p>
 <p class="wide"><label for="f-message">${f.message}</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea></p>
@@ -149,7 +151,7 @@ const film = (lang) => `<div class="track"><div class="stage"><canvas aria-hidde
 ${T[lang].film.map(([title, text], i) => {
   const img = filmPictures[i] && work(filmPictures[i]).image;
   const tag = i ? "h2" : "h1";
-  return `<section class="beat${i === 0 || i === 2 ? " side" : ""}" data-from="${filmScenes[i][0]}" data-to="${filmScenes[i][1]}"><${tag}>${title}</${tag}><p>${text}</p>${i === 4 ? `<p class="actions"><a class="btn" href="${WHATSAPP}">${T[lang].whatsappLong}</a><a class="btn quiet" href="${base(lang)}/work/">${T[lang].seeWork}</a></p>` : ""}${img ? device(img) : ""}</section>`;
+  return `<section class="beat${i === 0 || i === 2 ? " side" : ""}" data-from="${filmScenes[i][0]}" data-to="${filmScenes[i][1]}"><${tag}>${title}</${tag}><p>${text}</p>${i === 0 || i === 4 ? `<p class="actions"><a class="btn" href="${WHATSAPP}">${T[lang].whatsappLong}</a><a class="btn quiet" href="${base(lang)}/work/">${T[lang].seeWork}</a></p>` : ""}${img ? device(img) : ""}</section>`;
 }).join("\n")}
 </div></div>`;
 
@@ -222,7 +224,7 @@ ${talk(lang)}`,
       body: `<section class="wrap intro"><h1>${s.h1}</h1><p class="lead">${s.lead}</p>${contactButtons(lang)}</section>
 <section class="wrap bento">${s.sections.map(([title, items]) => `<div><h2>${title}</h2>${list(items)}</div>`).join("")}${s.after ? `<p class="lead wide">${s.after}</p>` : ""}</section>
 ${chosen === "erp" ? picker(lang) : ""}
-<section><h2 class="wrap center">${h.workH}</h2><div class="grid">${s.related.map((r) => workTile(lang, work(r), "h3")).join("\n")}</div></section>
+<section><h2 class="wrap center">${h.workH}</h2><div class="grid">${s.related.map((r) => (work(r) ? workTile(lang, work(r), "h3") : smallTile(lang, SMALLER.find((w) => w.name.en === r), "h3"))).join("\n")}</div></section>
 <section class="wrap faq"><h2>${s.faqH}</h2>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>
 ${talk(lang, chosen)}`,
     });

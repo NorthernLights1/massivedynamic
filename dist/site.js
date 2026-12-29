@@ -1,7 +1,19 @@
+function normalisePhone(raw) {
+  let d = String(raw).replace(/[^\d+]/g, "");
+  const international = d.startsWith("+") || d.startsWith("00");
+  d = d.replace(/\+/g, "").replace(/^00/, "");
+  if (!international && /^0[1-9]\d{8}$/.test(d)) return "251" + d.slice(1);
+  if (!international && /^[79]\d{8}$/.test(d)) return "251" + d;
+  if (d.startsWith("251")) return /^251[1-9]\d{8}$/.test(d) ? d : null;
+  return international && /^[1-9]\d{7,14}$/.test(d) ? d : null;
+}
 // Everything here is an extra: the pages read, link and send without it.
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (n) => Math.min(1, Math.max(0, n));
+
+// The 3D film is large, so it loads only where it will play
+if (root.classList.contains("film")) import(root.dataset.film).catch(() => root.classList.remove("film"));
 
 // Menu on phones
 const menu = document.querySelector(".menu");
@@ -58,6 +70,21 @@ if (form) {
     location.href = `${form.dataset.wa}?text=${encodeURIComponent(text.join("\n").trim())}`;
   });
   const send = form.querySelector("button:not([type])");
-  form.addEventListener("submit", () => send.setAttribute("aria-busy", "true"));
+  const phone = form.elements.phone;
+  const error = document.getElementById("f-phone-error");
+  const checkPhone = () => {
+    const ok = Boolean(normalisePhone(phone.value)); // from functions/api/request.js, added by the build
+    error.textContent = ok ? "" : error.dataset.text;
+    if (ok) phone.removeAttribute("aria-invalid");
+    else phone.setAttribute("aria-invalid", "true");
+    return ok;
+  };
+  phone.addEventListener("change", () => phone.value && checkPhone());
+  phone.addEventListener("input", () => phone.hasAttribute("aria-invalid") && checkPhone());
+  form.addEventListener("submit", (e) => {
+    if (checkPhone()) return send.setAttribute("aria-busy", "true");
+    e.preventDefault();
+    phone.focus();
+  });
   addEventListener("pageshow", () => send.removeAttribute("aria-busy"));
 }

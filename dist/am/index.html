@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="am">
+<html lang="am" data-film="/film/film.js?v=52a749af">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,10 +18,9 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/ethiopic.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? [] : ["film"]))</script>
-<link rel="stylesheet" href="/style.css?v=d40b725e">
-<script src="/site.js?v=66e884c9" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="/film/film.js?v=49f9fca7" type="module" onerror="document.documentElement.classList.remove('film')"></script>
+<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"]))</script>
+<link rel="stylesheet" href="/style.css?v=0b3e3688">
+<script src="/site.js?v=7617eeba" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://massivedynamic.dev/#business","name":"Massive Dynamic","alternateName":"ማሲቭ ዳይናሚክ","url":"https://massivedynamic.dev/","image":"https://massivedynamic.dev/og.png?v=5c79171e","logo":"https://massivedynamic.dev/icon.png","telephone":"+251966923563","address":{"@type":"PostalAddress","addressCountry":"ET"},"areaServed":{"@type":"Country","name":"Ethiopia"},"knowsLanguage":["en","am"],"description":"Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563."}</script>
 </head>
 <body>
@@ -34,7 +33,7 @@
 </div></header>
 <main id="main">
 <div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
-<section class="beat side" data-from="0" data-to="0.12"><h1>ለድርጅትዎ የሚሠራ ሶፍትዌር።</h1><p>በማሲቭ ዳይናሚክ፣ በኢትዮጵያ የተነደፈ።</p></section>
+<section class="beat side" data-from="0" data-to="0.12"><h1>ለድርጅትዎ የሚሠራ ሶፍትዌር።</h1><p>በማሲቭ ዳይናሚክ፣ በኢትዮጵያ የተነደፈ።</p><p class="actions"><a class="btn" href="https://wa.me/251966923563">በWhatsApp ይጻፉልን</a><a class="btn quiet" href="/am/work/">ሁሉንም ሥራዎቻችንን ይመልከቱ</a></p></section>
 <section class="beat" data-from="0.2" data-to="0.35"><h2>በመድኃኒት ቤት፣ SuqRx።</h2><p>ክምችት እና ሽያጭ በአንድ ስልክ።</p><div class="phone suqrx"><div class="glass"><img src="/img/suqrx.webp?v=ef9f13b5" width="720" height="1427" alt="SuqRx home screen with today&#39;s takings, sales, and products expired or expiring soon" loading="lazy"></div></div></section>
 <section class="beat side" data-from="0.5" data-to="0.64"><h2>ጊዜው ከማለፉ በፊት ይወቁ።</h2><p>እያንዳንዱ ባች። እያንዳንዱ ቀን።</p></section>
 <section class="beat" data-from="0.73" data-to="0.86"><h2>በባር፣ ServePoint።</h2><p>እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።</p><div class="laptop servepoint"><div class="glass"><img src="/img/servepoint.webp?v=59e12d8a" width="1520" height="870" alt="Till screen listing open tables with the waiter&#39;s name and running total in birr" loading="lazy"></div></div></section>
@@ -74,7 +73,7 @@
 <input type="hidden" name="lang" value="am">
 <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">ስምዎ</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></p>
-<p><label for="f-phone">ስልክ ቁጥር</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" required></p>
+<p><label for="f-phone">ስልክ ቁጥር</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" aria-describedby="f-phone-error" required><span class="error" id="f-phone-error" role="alert" data-text="እባክዎ ቁጥሩን ያረጋግጡ። 0911 234 567 ብለው ወይም በ+ እና በአገር ኮድ ጀምረው ይጻፉ።"></span></p>
 <p><label for="f-service">ምን ያስፈልግዎታል?</label><select id="f-service" name="service"><option value="custom">ለድርጅትዎ የሚሠራ ሶፍትዌር</option><option value="erp">ERP ወይም ሌላ ዝግጁ ሲስተም</option><option value="cloud">ክላውድ እና የአይቲ ድጋፍ</option><option value="unsure">ገና አልወሰንኩም</option></select></p>
 <p><label for="f-budget">በጀት</label><select id="f-budget" name="budget"><option value="unsure">ገና አልወሰንኩም</option><option value="s">ከ100,000 ብር በታች</option><option value="m">ከ100,000 እስከ 500,000 ብር</option><option value="l">ከ500,000 እስከ 2 ሚሊዮን ብር</option><option value="xl">ከ2 ሚሊዮን ብር በላይ</option></select></p>
 <p class="wide"><label for="f-message">ሲስተሙ ምን እንዲሠራልዎት ይፈልጋሉ?</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea></p>

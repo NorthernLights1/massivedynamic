@@ -105,7 +105,7 @@ export const T = {
           ]],
         ],
         after: "We start with the one or two departments that gain most, and add the rest once those run well. If a gap remains, we build only that part.",
-        related: ["pharmacy-wholesale-system", "clinic-patient-card-system"],
+        related: ["Moodle packaged for servers", "pharmacy-wholesale-system"],
         faqH: "Common questions",
         faq: [
           ["Which ERP is best for a company in Ethiopia?", "There is no single answer. It depends on your size, your budget, whether the system must run in your office, and how your taxes are handled. We compare the options with you before you pay for anything."],
@@ -171,6 +171,7 @@ export const T = {
     form: {
       name: "Your name",
       phone: "Phone number",
+      phoneError: "Please check this number. Write it like 0911 234 567, or start with + and the country code.",
       service: "What do you need?",
       budget: "Budget",
       message: "What should it do for you?",
@@ -285,7 +286,7 @@ export const T = {
           ]],
         ],
         after: "በጣም በሚጠቀሙት አንድ ወይም ሁለት ክፍሎች እንጀምራለን፤ እነሱ በደንብ ሲሠሩ ሌሎቹን እንጨምራለን። ክፍተት ከቀረ ያንን ክፍል ብቻ እንሠራለን።",
-        related: ["pharmacy-wholesale-system", "clinic-patient-card-system"],
+        related: ["Moodle packaged for servers", "pharmacy-wholesale-system"],
         faqH: "የተለመዱ ጥያቄዎች",
         faq: [
           ["ለኢትዮጵያ ድርጅት የትኛው ERP ይሻላል?", "አንድ መልስ የለውም። በድርጅትዎ መጠን፣ በበጀትዎ፣ ሲስተሙ በቢሮዎ መሥራት ካለበት እና በግብር አሠራርዎ ይወሰናል። ምንም ከመክፈልዎ በፊት አማራጮቹን አብረን እናወዳድራለን።"],
@@ -350,6 +351,7 @@ export const T = {
     form: {
       name: "ስምዎ",
       phone: "ስልክ ቁጥር",
+      phoneError: "እባክዎ ቁጥሩን ያረጋግጡ። 0911 234 567 ብለው ወይም በ+ እና በአገር ኮድ ጀምረው ይጻፉ።",
       service: "ምን ያስፈልግዎታል?",
       budget: "በጀት",
       message: "ሲስተሙ ምን እንዲሠራልዎት ይፈልጋሉ?",

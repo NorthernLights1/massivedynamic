@@ -3,6 +3,9 @@ const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
+// The 3D film is large, so it loads only where it will play
+if (root.classList.contains("film")) import(root.dataset.film).catch(() => root.classList.remove("film"));
+
 // Menu on phones
 const menu = document.querySelector(".menu");
 const setMenu = (open) => {
@@ -58,6 +61,21 @@ if (form) {
     location.href = `${form.dataset.wa}?text=${encodeURIComponent(text.join("\n").trim())}`;
   });
   const send = form.querySelector("button:not([type])");
-  form.addEventListener("submit", () => send.setAttribute("aria-busy", "true"));
+  const phone = form.elements.phone;
+  const error = document.getElementById("f-phone-error");
+  const checkPhone = () => {
+    const ok = Boolean(normalisePhone(phone.value)); // from functions/api/request.js, added by the build
+    error.textContent = ok ? "" : error.dataset.text;
+    if (ok) phone.removeAttribute("aria-invalid");
+    else phone.setAttribute("aria-invalid", "true");
+    return ok;
+  };
+  phone.addEventListener("change", () => phone.value && checkPhone());
+  phone.addEventListener("input", () => phone.hasAttribute("aria-invalid") && checkPhone());
+  form.addEventListener("submit", (e) => {
+    if (checkPhone()) return send.setAttribute("aria-busy", "true");
+    e.preventDefault();
+    phone.focus();
+  });
   addEventListener("pageshow", () => send.removeAttribute("aria-busy"));
 }

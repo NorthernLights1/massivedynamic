@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-film="/film/film.js?v=52a749af">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,10 +18,9 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? [] : ["film"]))</script>
-<link rel="stylesheet" href="/style.css?v=d40b725e">
-<script src="/site.js?v=66e884c9" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="/film/film.js?v=49f9fca7" type="module" onerror="document.documentElement.classList.remove('film')"></script>
+<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"]))</script>
+<link rel="stylesheet" href="/style.css?v=0b3e3688">
+<script src="/site.js?v=7617eeba" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://massivedynamic.dev/#business","name":"Massive Dynamic","alternateName":"ማሲቭ ዳይናሚክ","url":"https://massivedynamic.dev/","image":"https://massivedynamic.dev/og.png?v=5c79171e","logo":"https://massivedynamic.dev/icon.png","telephone":"+251966923563","address":{"@type":"PostalAddress","addressCountry":"ET"},"areaServed":{"@type":"Country","name":"Ethiopia"},"knowsLanguage":["en","am"],"description":"Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563."}</script>
 </head>
 <body>
@@ -34,7 +33,7 @@
 </div></header>
 <main id="main">
 <div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
-<section class="beat side" data-from="0" data-to="0.12"><h1>Software made for your business.</h1><p>Designed in Ethiopia by Massive Dynamic.</p></section>
+<section class="beat side" data-from="0" data-to="0.12"><h1>Software made for your business.</h1><p>Designed in Ethiopia by Massive Dynamic.</p><p class="actions"><a class="btn" href="https://wa.me/251966923563">Message us on WhatsApp</a><a class="btn quiet" href="/work/">See all our work</a></p></section>
 <section class="beat" data-from="0.2" data-to="0.35"><h2>In a pharmacy, it's SuqRx.</h2><p>Stock and sales on one phone.</p><div class="phone suqrx"><div class="glass"><img src="/img/suqrx.webp?v=ef9f13b5" width="720" height="1427" alt="SuqRx home screen with today&#39;s takings, sales, and products expired or expiring soon" loading="lazy"></div></div></section>
 <section class="beat side" data-from="0.5" data-to="0.64"><h2>Know what expires before it does.</h2><p>Every batch. Every date.</p></section>
 <section class="beat" data-from="0.73" data-to="0.86"><h2>In a bar, it's ServePoint.</h2><p>Every order, down to the last birr.</p><div class="laptop servepoint"><div class="glass"><img src="/img/servepoint.webp?v=59e12d8a" width="1520" height="870" alt="Till screen listing open tables with the waiter&#39;s name and running total in birr" loading="lazy"></div></div></section>
@@ -74,7 +73,7 @@
 <input type="hidden" name="lang" value="en">
 <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></p>
-<p><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" required></p>
+<p><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" aria-describedby="f-phone-error" required><span class="error" id="f-phone-error" role="alert" data-text="Please check this number. Write it like 0911 234 567, or start with + and the country code."></span></p>
 <p><label for="f-service">What do you need?</label><select id="f-service" name="service"><option value="custom">Custom software</option><option value="erp">ERP or other ready-made system</option><option value="cloud">Cloud and IT support</option><option value="unsure">Not sure yet</option></select></p>
 <p><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option value="unsure">Not sure yet</option><option value="s">Under 100,000 birr</option><option value="m">100,000 to 500,000 birr</option><option value="l">500,000 to 2 million birr</option><option value="xl">Over 2 million birr</option></select></p>
 <p class="wide"><label for="f-message">What should it do for you?</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea></p>
