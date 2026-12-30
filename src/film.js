@@ -1,4 +1,4 @@
-// The film on the home page: devices moved by the scroll. Bundled into public/film/film.js (see README).
+// The film on the work page: devices moved by the scroll. Bundled into public/film/film.js (see README).
 // shortcut: pictures in public/film/ keep fixed addresses, give a changed picture a new name.
 import {
   ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group,
@@ -11,6 +11,7 @@ const canvas = document.querySelector("canvas");
 const track = document.querySelector(".track");
 const beats = [...document.querySelectorAll(".beat")];
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const START = 0.2; // the phone is already turning towards us when the film comes into view
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 /** Value at p from [position, value] stops, eased between stops. */
 const at = (p, stops) => {
@@ -231,7 +232,6 @@ function start() {
     const white = at(p, [[0.85, 0], [0.93, 1]]);
     root.style.setProperty("--white", white.toFixed(3));
     root.classList.toggle("light", white > 0.5);
-    root.classList.toggle("zoom", p > 0.34 && p < 0.5); // the white screen passes under the header
     for (const b of beats) {
       const [from, to] = [Number(b.dataset.from), Number(b.dataset.to)];
       const on = Math.min(from <= 0 ? 1 : clamp((p - from) / 0.03), to >= 1 ? 1 : clamp((to - p) / 0.03));
@@ -257,7 +257,7 @@ function start() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
   function scrolled() {
-    goal = clamp((scrollY - track.offsetTop) / (track.offsetHeight - innerHeight));
+    goal = START + (1 - START) * clamp((scrollY - track.offsetTop) / (track.offsetHeight - innerHeight));
     if (goal === now) return; // below the film the 3D rests
     if (now < 0) now = goal;
     wake();

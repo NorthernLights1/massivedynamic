@@ -44,7 +44,7 @@ Why it is built this way: [design](docs/superpowers/specs/2026-12-28-website-red
 Add it to `WORK` (with a case study) or `SMALLER` in `src/work.mjs` and give it a `category` from `CATEGORIES`.
 The home page and `/work/` pick it up. A new industry is one new line in `CATEGORIES`.
 
-## The 3D film on the home page
+## The 3D film on the work page
 
 `src/film.js` uses three.js. The site build does not bundle it, so after a change run:
 

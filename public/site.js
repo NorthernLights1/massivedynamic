@@ -3,8 +3,14 @@ const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
-// The 3D film is large, so it loads only where it will play
-if (root.classList.contains("film")) import(root.dataset.film).catch(() => root.classList.remove("film"));
+// The 3D film is large, so it loads only when the visitor comes near it
+if (root.classList.contains("film")) {
+  new IntersectionObserver((entries, near) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    import(root.dataset.film).catch(() => root.classList.remove("film"));
+  }, { rootMargin: "1500px" }).observe(document.querySelector(".track"));
+}
 
 // Menu on phones
 const menu = document.querySelector(".menu");
