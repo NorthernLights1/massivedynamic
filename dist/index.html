@@ -18,7 +18,7 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"]))</script>
+<script>document.documentElement.classList.add("js", ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || navigator.connection?.effectiveType === "slow-2g" ? [] : ["film"]))</script>
 <link rel="stylesheet" href="/style.css?v=0b3e3688">
 <script src="/site.js?v=7617eeba" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://massivedynamic.dev/#business","name":"Massive Dynamic","alternateName":"ማሲቭ ዳይናሚክ","url":"https://massivedynamic.dev/","image":"https://massivedynamic.dev/og.png?v=5c79171e","logo":"https://massivedynamic.dev/icon.png","telephone":"+251966923563","address":{"@type":"PostalAddress","addressCountry":"ET"},"areaServed":{"@type":"Country","name":"Ethiopia"},"knowsLanguage":["en","am"],"description":"Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563."}</script>

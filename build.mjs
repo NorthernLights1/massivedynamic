@@ -72,7 +72,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"])' : ""})</script>
+<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || navigator.connection?.effectiveType === "slow-2g" ? [] : ["film"])' : ""})</script>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
