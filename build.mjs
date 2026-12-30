@@ -20,8 +20,9 @@ writeFileSync(join(dist, "site.js"), `${normalisePhone}\n${readFileSync(join(roo
 const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
   `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
-/** Runs before the page is drawn: the visitor's saved choices, then movement if they allow it and are not on a slow or metered line. */
-const start = (moves) => `(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");${moves ? `else if(!(c?.saveData||/2g/.test(c?.effectiveType))){on("${moves}");${moves === "moves" ? 'import(d.dataset.motion).catch(()=>d.classList.remove("moves"))' : ""}}` : ""}})(document.documentElement)`;
+/** Runs before the page is drawn: the visitor's saved choices, then movement if they allow it and are not saving data.
+ * Chrome often calls a working Ethiopian line "2g", so only "slow-2g" counts as slow. */
+const start = (home) => `(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");${home ? 'else if(!(c?.saveData||c?.effectiveType=="slow-2g")){on("moves");import(d.dataset.motion).catch(()=>d.classList.remove("moves"));if(v.size!=2&&innerHeight>=500)on("film")}' : ""}})(document.documentElement)`;
 const viewPanel = (lang) => {
   const v = T[lang].view;
   return `<button class="view-open" type="button" popovertarget="view" aria-label="${v.open}" title="${v.open}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle class="dot" cx="12" cy="6.7" r="1.7"/><path d="M6.5 9.8c3.6 1.2 7.4 1.2 11 0M12 10.7v3.6M12 14.3l-2.6 4.4M12 14.3l2.6 4.4"/></svg></button>
@@ -52,7 +53,7 @@ const business = {
 };
 
 /** path is language-neutral ("/work/"); both=false means the page exists in English only. */
-function page(lang, path, { title, desc, body, ld = [], both = true, index = true, film = false, home = false }) {
+function page(lang, path, { title, desc, body, ld = [], both = true, index = true, home = false }) {
   const t = T[lang];
   const b = base(lang);
   const url = `${SITE}${b}${path}`;
@@ -65,7 +66,7 @@ function page(lang, path, { title, desc, body, ld = [], both = true, index = tru
     .map(([k, href]) => `<a href="${href}"${href === `${b}${path}` ? ' aria-current="page"' : ""}>${t.nav[k]}</a>`)
     .join("");
   const html = `<!doctype html>
-<html lang="${lang}"${film ? ' data-film="/film/film.js"' : ""}${home ? ' data-motion="/film/motion.js"' : ""}>
+<html lang="${lang}"${home ? ' data-film="/film/film.js" data-motion="/film/motion.js"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -84,7 +85,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>${start(film ? "film" : home && "moves")}</script>
+<script>${start(home)}</script>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
@@ -159,14 +160,16 @@ const industries = Object.entries(CATEGORIES)
   .map(([key, c]) => ({ key, ...c, work: WORK.filter((w) => w.category === key), small: SMALLER.filter((w) => w.category === key) }))
   .filter((c) => c.work.length + c.small.length);
 
-const filmPictures = ["suqrx", null, "servepoint", null];
-const filmScenes = [[0, 0.35], [0.5, 0.64], [0.73, 0.86], [0.92, 1]];
-const film = (lang) => `<div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
-${T[lang].film.map(([title, text], i) => {
-  const img = filmPictures[i] && work(filmPictures[i]).image;
-  return `<section class="beat${i === 1 ? " side" : ""}" data-from="${filmScenes[i][0]}" data-to="${filmScenes[i][1]}"><h2>${title}</h2><p>${text}</p>${i === 3 ? contactButtons(lang) : ""}${img ? device(img) : ""}</section>`;
-}).join("\n")}
+/** The opening and two products. src/film.js plays them as one scene; without it they are three sections. */
+const film = (lang) => {
+  const t = T[lang];
+  const scenes = [["suqrx", "side", "0.34", "0.54", '<img src="/film/card.webp" width="964" height="584" alt="" loading="lazy">'], ["servepoint", "", "0.76", "1", device(work("servepoint").image)]];
+  return `<div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
+<section class="beat opening" data-from="0" data-to="0.12"><div class="say"><h1>${t.front}</h1><p class="twin" lang="${lang === "en" ? "am" : "en"}">${T[lang === "en" ? "am" : "en"].front}</p><p class="lead">${t.footer}</p>
+<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="#work">${t.work.h1}</a></p></div>${device(work("suqrx").image, true)}</section>
+${scenes.map(([slug, cls, from, to, picture], i) => `<section class="beat ${slug}-scene ${cls}" data-from="${from}" data-to="${to}"><h2>${t.film[i][0]}</h2><p>${t.film[i][1]}</p><p><a href="${caseLink(work(slug))}" aria-label="${t.readCase}: ${esc(work(slug).name)}">${t.readCase}</a> ${t.englishOnly}</p>${picture}</section>`).join("\n")}
 </div></div>`;
+};
 
 const icons = [
   "M5 20V10M12 20V4M19 20v-7",
@@ -201,21 +204,15 @@ for (const lang of ["en", "am"]) {
   const h = t.home;
   const built = ["servepoint", "suqrx", "clinic", "real-time-bingo", "pharmacy-wholesale"].map(work);
   const here = t.services["custom-software-development-ethiopia"].sections[2]; // "Made for conditions here"
-  const ordered = h.slips.rows.reduce((sum, [, n]) => sum + n, 0);
 
   page(lang, "/", {
     ...h,
     ld: [business],
     home: true,
-    body: `<section class="opening"><div class="say"><h1>${t.front}</h1><p class="twin" lang="${lang === "en" ? "am" : "en"}">${T[lang === "en" ? "am" : "en"].front}</p><p class="lead">${t.footer}</p>
-<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="#work">${t.work.h1}</a></p></div>
-<div class="stack"><div class="tilt">${["servepoint", "clinic", "suqrx"].map((slug) => shot(work(slug).image, true)).join("")}</div></div></section>
-<section class="slips"><div><div class="swap"><p aria-hidden="true">${h.slips.from}</p><h2>${esc(work("servepoint").line[lang])}</h2></div><p class="lead">${esc(work("servepoint").summary[lang])} ${h.slips.note}</p></div>
-<div><ul>${h.slips.rows.map(([who, n]) => `<li class="slip"><span class="by-hand" aria-hidden="true"><span>${who}</span><span>${n}</span></span><span class="typed"><span>${who}</span><span>${n.toLocaleString("en")}</span></span></li>`).join("")}</ul>
-<p class="total">${h.slips.total} <b><span data-sum="${ordered}">${ordered.toLocaleString("en")}</span> ${h.slips.unit}</b></p></div></section>
+    body: `${film(lang)}
 <section class="do" id="services" aria-label="${t.servicesH}">${Object.entries(t.services).map(([slug, s], i) => `<details name="service"${i ? "" : " open"}><summary><h2>${s.name}</h2></summary><div><p>${s.lead}</p><p><a href="${b}/services/${slug}/" aria-label="${t.learn}: ${esc(s.name)}">${t.learn}</a></p></div></details>`).join("")}</section>
 <section class="reel" id="work"><div class="view-port" tabindex="0" role="group" aria-label="${h.builtH}"><div class="strip"><div class="title"><h2>${h.builtH}</h2><p><a href="${b}/work/">${t.seeWork}</a></p></div>
-${built.map((w) => `<article id="${w.slug}"><div><h3>${esc(w.name)}</h3><p>${esc(w.summary[lang])}${w.status ? ` ${esc(w.status[lang])}` : ""}</p><p><a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</p></div>${w.image ? shot(w.image) : `<div class="sheet"><dl>${h.sheet.rows.map(([k, n]) => `<div><dt>${k}</dt><dd>${n.toLocaleString("en")} ${h.slips.unit}</dd></div>`).join("")}</dl><p>${h.sheet.note}</p></div>`}</article>`).join("\n")}</div></div>
+${built.map((w) => `<article id="${w.slug}"><div><h3>${esc(w.name)}</h3><p>${esc(w.summary[lang])}${w.status ? ` ${esc(w.status[lang])}` : ""}</p><p><a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</p></div>${w.image ? shot(w.image) : `<div class="sheet"><dl>${h.sheet.rows.map(([k, n]) => `<div><dt>${k}</dt><dd>${n.toLocaleString("en")} ${h.sheet.unit}</dd></div>`).join("")}</dl><p>${h.sheet.note}</p></div>`}</article>`).join("\n")}</div></div>
 <nav class="jump" aria-label="${h.builtH}">${built.map((w) => `<a href="#${w.slug}">${esc(w.name)}</a>`).join("")}</nav></section>
 <section class="here"><h2>${here[0]}</h2><ul>${here[1].map((i) => `<li>${i}</li>`).join("")}</ul></section>
 <section class="route"><h2>${h.stepsH}</h2><svg viewBox="0 0 1200 170" aria-hidden="true"><path d="M20 120C120 10 220 10 320 90S520 170 620 90 820 0 920 70 1080 140 1180 40"/><circle cx="20" cy="120" r="15"/><circle cx="320" cy="90" r="15"/><circle cx="620" cy="90" r="15"/><circle cx="920" cy="70" r="15"/></svg>
@@ -243,13 +240,12 @@ ${talk(lang, chosen)}`,
 
   page(lang, "/work/", {
     ...t.work,
-    film: true,
     ld: [crumbs([["Massive Dynamic", `${b}/`], [t.nav.work, `${b}/work/`]])],
     body: `<section class="wrap intro"><h1>${t.work.h1}</h1><p class="lead">${t.work.lead}</p></section>
 <nav class="chips" aria-label="${t.industries[0]}">${industries.map((c) => `<a href="#${c.key}">${c.name[lang]}</a>`).join("")}</nav>
 ${industries.map((c) => `<section class="part" id="${c.key}"><div class="wrap"><h2>${c.name[lang]}</h2><p class="lead">${c.line[lang]}</p></div>
 <div class="grid">${[...c.work.map((w) => workTile(lang, w, "h3")), ...c.small.map((w) => smallTile(lang, w, "h3"))].join("\n")}</div></section>`).join("\n")}
-${film(lang)}`,
+${talk(lang)}`,
   });
 
   page(lang, "/contact/", {

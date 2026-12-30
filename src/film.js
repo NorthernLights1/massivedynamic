@@ -1,4 +1,4 @@
-// The film on the work page: devices moved by the scroll. Bundled into public/film/film.js (see README).
+// The film that opens the home page: a phone and a laptop moved by the scroll. Bundled into public/film/film.js (see README).
 // shortcut: pictures in public/film/ keep fixed addresses, give a changed picture a new name.
 import {
   ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group,
@@ -11,7 +11,6 @@ const canvas = document.querySelector("canvas");
 const track = document.querySelector(".track");
 const beats = [...document.querySelectorAll(".beat")];
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const START = 0.2; // the phone is already turning towards us when the film comes into view
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 /** Value at p from [position, value] stops, eased between stops. */
 const at = (p, stops) => {
@@ -73,8 +72,8 @@ function start() {
 
   if (!renderer.getContext()) throw new Error("no WebGL");
   const images = new TextureLoader();
-  const load = (name) => {
-    const t = images.load(`/film/${name}.webp`, wake);
+  const load = (name, done = wake) => {
+    const t = images.load(`/film/${name}.webp`, done);
     t.colorSpace = SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
@@ -84,56 +83,47 @@ function start() {
   const titanium = new MeshStandardMaterial({ color: "#8f9197", metalness: 1, roughness: 0.27 });
   const aluminium = new MeshStandardMaterial({ color: "#c3c5ca", metalness: 1, roughness: 0.36 });
   const bezel = new MeshPhysicalMaterial({ color: "#020203", roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03 });
-  const backGlass = new MeshPhysicalMaterial({ color: "#1d3a86", roughness: 0.36, metalness: 0.55, clearcoat: 0.6, clearcoatRoughness: 0.35 });
+  const backGlass = new MeshPhysicalMaterial({ color: "#ffc21a", roughness: 0.42, metalness: 0.15, clearcoat: 0.6, clearcoatRoughness: 0.35 });
   const lens = new MeshPhysicalMaterial({ color: "#04050a", roughness: 0.04, clearcoat: 1 });
 
-  function handheld(w, h, r, d, map, { camera: hole = true, lenses = true } = {}) {
-    const g = new Group();
-    g.add(new Mesh(slab(w, h, r, d, 0.075), titanium));
+  const phone = new Group();
+  {
+    const w = 3.5, h = 7.1, r = 0.56, d = 0.36, edge = 0.2;
+    phone.add(new Mesh(slab(w, h, r, d, 0.075), titanium));
     const front = new Mesh(face(w - 0.09, h - 0.09, r - 0.045), bezel);
     front.position.z = d / 2 + 0.002;
     const back = new Mesh(face(w - 0.12, h - 0.12, r - 0.06), backGlass);
     back.rotation.y = Math.PI;
     back.position.z = -d / 2 - 0.002;
-    const edge = 0.2;
-    const screen = new Mesh(face(w - edge, h - edge, r - edge / 2), lit(map));
+    const dot = new Mesh(new CircleGeometry(0.085, 32), new MeshBasicMaterial({ color: "#000" }));
+    dot.position.set(0, h / 2 - 0.3, d / 2 + 0.01);
+    phone.add(front, back, dot);
+    for (const [y, len] of [[1.35, 0.95], [0.25, 0.6]]) {
+      const b = new Mesh(new BoxGeometry(0.05, len, 0.12), titanium);
+      b.position.set(w / 2 + 0.012, y, 0);
+      phone.add(b);
+    }
+    const island = new Mesh(slab(1.15, 2.5, 0.55, 0.12, 0.04), titanium);
+    island.position.set(w / 2 - 0.85, h / 2 - 1.55, -d / 2 - 0.04);
+    phone.add(island);
+    for (const y of [0.62, -0.62]) {
+      const c = new Mesh(new CylinderGeometry(0.42, 0.42, 0.1, 48), lens);
+      c.rotation.x = Math.PI / 2;
+      c.position.set(w / 2 - 0.85, h / 2 - 1.55 + y, -d / 2 - 0.1);
+      phone.add(c);
+      for (const [size, tint] of [[0.27, "#14161d"], [0.12, "#5a6072"]]) {
+        const ring = new Mesh(new CircleGeometry(size, 40), new MeshStandardMaterial({ color: tint, roughness: 0.2, metalness: 0.4 }));
+        ring.rotation.y = Math.PI;
+        ring.position.set(c.position.x, c.position.y, -d / 2 - 0.152 - (size < 0.2 ? 0.002 : 0));
+        phone.add(ring);
+      }
+    }
+    const screen = new Mesh(face(w - edge, h - edge, r - edge / 2), lit(load("suqrx", arrive)));
     screen.position.z = d / 2 + 0.006;
-    g.add(front, back, screen);
-    if (hole) {
-      const dot = new Mesh(new CircleGeometry(0.085, 32), new MeshBasicMaterial({ color: "#000" }));
-      dot.position.set(0, h / 2 - 0.3, d / 2 + 0.01);
-      g.add(dot);
-      for (const [y, len] of [[1.35, 0.95], [0.25, 0.6]]) {
-        const b = new Mesh(new BoxGeometry(0.05, len, 0.12), titanium);
-        b.position.set(w / 2 + 0.012, y, 0);
-        g.add(b);
-      }
-    }
-    if (lenses) {
-      const island = new Mesh(slab(1.15, 2.5, 0.55, 0.12, 0.04), titanium);
-      island.position.set(w / 2 - 0.85, h / 2 - 1.55, -d / 2 - 0.04);
-      g.add(island);
-      for (const y of [0.62, -0.62]) {
-        const c = new Mesh(new CylinderGeometry(0.42, 0.42, 0.1, 48), lens);
-        c.rotation.x = Math.PI / 2;
-        c.position.set(w / 2 - 0.85, h / 2 - 1.55 + y, -d / 2 - 0.1);
-        g.add(c);
-        for (const [r, tint] of [[0.27, "#0d1430"], [0.12, "#3f62d8"]]) {
-          const ring = new Mesh(new CircleGeometry(r, 40), new MeshStandardMaterial({ color: tint, roughness: 0.2, metalness: 0.4 }));
-          ring.rotation.y = Math.PI;
-          ring.position.set(c.position.x, c.position.y, -d / 2 - 0.152 - (r < 0.2 ? 0.002 : 0));
-          g.add(ring);
-        }
-      }
-    }
-    g.screen = screen.material;
-    scene.add(g);
-    return g;
+    phone.add(screen);
+    phone.screen = screen.material;
+    scene.add(phone);
   }
-
-  const phone = handheld(3.5, 7.1, 0.56, 0.36, load("suqrx"));
-  const second = handheld(3.5, 7.1, 0.56, 0.36, load("bingo"));
-  const tablet = handheld(8.4, 6.35, 0.42, 0.28, load("clinic"), { camera: false, lenses: false });
 
   // The warning that lifts off the glass. Its place matches the picture beneath it.
   const card = new Mesh(new PlaneGeometry(1.473, 0.892), lit(load("card"), { transparent: true }));
@@ -165,7 +155,7 @@ function start() {
   laptop.add(base, deck, keys, pad, lid);
   scene.add(laptop);
 
-  // Soft shadow for the white ending
+  // Soft shadow under the laptop
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const ctx = c.getContext("2d");
@@ -181,57 +171,51 @@ function start() {
   scene.add(shadow);
 
   let tall = false, goal = 0, now = -1, frame = 0;
+  let begun = 0, turn = 0; // the phone turns round once, as the page opens
+  const aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 }; // it follows the pointer a little on the first screen
 
+  // Scenes: 0 to 0.12 the opening on white, 0.34 to 0.54 SuqRx on black, 0.76 to 1 ServePoint on yellow
   function pose(p) {
     const T = (wide, narrow) => (tall ? narrow : wide);
-    // Turn, from edge-on to facing us
+    const loose = at(p, [[0, 1], [0.12, 0]]);
     phone.rotation.set(
-      at(p, [[0, 0.1], [0.24, 0], [0.42, 0], [0.54, 0.12], [0.66, 0.1], [0.76, 0], [0.86, 0]]),
-      at(p, [[0, -2.55], [0.08, -2.3], [0.26, 0], [0.42, 0], [0.54, 0.62], [0.63, 0.5], [0.76, -0.42], [0.9, -0.2]]),
-      at(p, [[0, 0.16], [0.24, 0], [0.42, 0], [0.54, -0.08], [0.66, -0.06], [0.76, 0]]),
+      at(p, [[0, 0.04], [0.21, 0], [0.34, 0.12], [0.56, 0.1], [0.7, 0]]) + lean.y * loose,
+      at(p, [[0, -0.5], [0.21, 0], [0.34, 0.62], [0.56, 0.5], [0.7, -0.42]]) + lean.x * loose - turn * 3.4,
+      at(p, [[0, 0.07], [0.21, 0], [0.34, -0.08], [0.56, -0.06], [0.7, 0]]),
     );
     phone.position.set(
-      at(p, [[0, 0], [0.63, 0], [0.74, T(16, 11)], [0.86, T(16, 11)], [0.97, T(4.7, 2.2)]]),
-      at(p, [[0, T(0, -3.4)], [0.1, T(0, -3.1)], [0.24, T(-0.9, -0.9)], [0.36, 0], [0.63, 0], [0.76, T(-0.1, -2.1)], [0.86, T(-0.1, -2.1)], [0.97, T(-0.15, -1.6)]]),
-      at(p, [[0, 0], [0.63, 0], [0.76, 3.2], [0.97, 3.4]]),
+      at(p, [[0, 0], [0.56, 0], [0.7, T(16, 11)]]),
+      at(p, [[0, T(-0.1, -3.6)], [0.21, 0], [0.56, 0], [0.7, T(-0.1, -2.1)]]) - turn * 1.6,
+      at(p, [[0.56, 0], [0.7, 3.2]]),
     );
-    phone.screen.color.setScalar(at(p, [[0, 0], [0.17, 0], [0.24, 1], [0.44, 1], [0.52, 0.3], [0.62, 0.3], [0.7, 1]]));
+    phone.visible = p < 0.71;
+    phone.screen.color.setScalar(at(p, [[0.26, 1], [0.34, 0.3], [0.52, 0.3], [0.6, 1]]));
 
-    const lift = at(p, [[0.43, 0], [0.54, 1], [0.61, 1], [0.68, 0]]);
+    const lift = at(p, [[0.23, 0], [0.34, 1], [0.52, 1], [0.6, 0]]);
     card.visible = lift > 0.001;
     card.position.set(0.785 - lift * T(0.55, 1.15), 0.806 - lift * 0.35, 0.19 + lift * 2.1);
     card.scale.setScalar(1 + lift * T(0.75, 0.55));
     card.rotation.y = -lift * 0.42;
 
-    const come = at(p, [[0.63, 0], [0.76, 1]]);
-    laptop.visible = come > 0.001;
-    laptop.position.set(at(p, [[0.86, 0], [0.97, T(-1.6, -0.6)]]), T(-3.55, -3.2) - (1 - come) * 9, at(p, [[0.63, -4], [0.76, -1], [0.97, -1.6]]));
-    laptop.rotation.set(0.1, at(p, [[0.63, 0.7], [0.78, 0.16], [0.97, 0]]), 0);
-    lid.rotation.x = at(p, [[0.66, 1.56], [0.81, -0.2]]);
-    view.material.color.setScalar(at(p, [[0.72, 0], [0.78, 1]]));
-
-    // Everyone on stage
-    const all = at(p, [[0.86, 0], [0.97, 1]]);
-    second.visible = shadow.visible = all > 0.001;
-    tablet.visible = second.visible && !tall; // four products crowd a phone
-    second.position.set(T(-8.6, -3.3) - (1 - all) * 9, T(-0.15, -1.6), T(2.2, 3));
-    second.rotation.y = 0.3 + (1 - all) * 1.2;
-    tablet.position.set(8.8 + (1 - all) * 12, -0.35, -1.2);
-    tablet.rotation.set(-0.1, -0.32 - (1 - all), 0);
-    shadow.material.opacity = all;
+    const come = at(p, [[0.5, 0], [0.67, 1]]);
+    laptop.visible = shadow.visible = come > 0.001;
+    laptop.position.set(0, T(-3.55, -3.2) - (1 - come) * 7, at(p, [[0.5, -4], [0.67, -1]]));
+    laptop.rotation.set(0.1, at(p, [[0.53, 0.7], [0.74, 0.16]]), 0);
+    lid.rotation.x = at(p, [[0.57, 1.56], [0.76, -0.2]]);
+    view.material.color.setScalar(at(p, [[0.67, 0], [0.75, 1]]));
+    shadow.material.opacity = at(p, [[0.64, 0], [0.72, 1]]);
 
     // Camera: the width and height that must fit in view, and what it looks at
-    const w = at(p, [[0, 5.8], [0.24, 5.6], [0.3, 5.4], [0.41, T(3.5, 2.1)], [0.45, T(3.5, 2.1)], [0.55, 5.4], [0.63, 5.6], [0.76, T(18, 13.8)], [0.86, T(18, 13.8)], [0.97, T(29, 12.6)]]);
-    const h = at(p, [[0, T(8.6, 11.6)], [0.24, T(11, 11.6)], [0.3, T(10.6, 11.4)], [0.41, 2.9], [0.45, 2.9], [0.55, T(8.6, 11.4)], [0.63, T(8.8, 11.6)], [0.76, T(12.8, 21)], [0.86, T(12.8, 21)], [0.97, T(16.3, 24)]]);
-    const x = at(p, [[0, T(-3, 0)], [0.1, T(-3, 0)], [0.24, 0], [0.3, 0], [0.41, T(0.45, 0.72)], [0.45, T(0.45, 0.72)], [0.55, T(-3.3, 0)], [0.63, T(-3.3, 0)], [0.76, 0]]);
-    const y = at(p, [[0, T(0, 0.7)], [0.24, 0.8], [0.3, 0.8], [0.41, T(0.55, 0.85)], [0.45, T(0.55, 0.85)], [0.55, T(0.2, 1.75)], [0.63, T(0.2, 1.75)], [0.76, T(1.5, 1.6)], [0.97, T(2.5, 4.4)]]);
+    const w = at(p, [[0, 5.8], [0.21, T(3.9, 3.7)], [0.34, 5.4], [0.56, 5.6], [0.72, T(18, 14.8)]]);
+    const h = at(p, [[0, T(8.4, 11.6)], [0.21, 4.4], [0.34, T(8.6, 11.4)], [0.56, T(8.8, 11.6)], [0.72, T(12.8, 21)]]);
+    const x = at(p, [[0, T(-3, 0)], [0.21, 0], [0.34, T(-3.3, 0)], [0.56, T(-3.3, 0)], [0.72, 0]]);
+    const y = at(p, [[0, T(0, 0.7)], [0.21, T(0.6, 0.85)], [0.34, T(0.2, 1.75)], [0.56, T(0.2, 1.75)], [0.72, T(1.05, 2.2)]]);
     const half = Math.tan((camera.fov * Math.PI) / 360);
     camera.position.set(x, y, Math.max(h, w / camera.aspect) / 2 / half + 0.2);
     camera.lookAt(x, y, 0);
 
-    const white = at(p, [[0.85, 0], [0.93, 1]]);
-    root.style.setProperty("--white", white.toFixed(3));
-    root.classList.toggle("light", white > 0.5);
+    track.style.setProperty("--night", at(p, [[0.1, 0], [0.21, 1]]).toFixed(3));
+    track.style.setProperty("--sunny", at(p, [[0.55, 0], [0.72, 1]]).toFixed(3)); // yellow rises with the laptop
     for (const b of beats) {
       const [from, to] = [Number(b.dataset.from), Number(b.dataset.to)];
       const on = Math.min(from <= 0 ? 1 : clamp((p - from) / 0.03), to >= 1 ? 1 : clamp((to - p) / 0.03));
@@ -246,47 +230,65 @@ function start() {
     frame = 0;
     // The film glides after the finger, at the same pace on fast and slow phones
     const passed = last ? Math.min(time - last, 100) : 16;
-    now += (goal - now) * (1 - Math.exp(-passed / 130));
+    const step = 1 - Math.exp(-passed / 130);
+    now += (goal - now) * step;
     if (Math.abs(goal - now) < 0.0002) now = goal;
+    for (const k of ["x", "y"]) lean[k] += (aim[k] - lean[k]) * step;
+    turn = begun ? (1 - clamp((time - begun) / 1900)) ** 4 : 0;
+    if (!turn) begun = 0;
     pose(now);
     renderer.render(scene, camera);
-    last = now === goal ? 0 : time;
-    if (now !== goal) wake();
+    const resting = now === goal && !begun && Math.hypot(aim.x - lean.x, aim.y - lean.y) < 0.002;
+    last = resting ? 0 : time;
+    if (!resting) wake();
   }
   function wake() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
+  /** The phone's screen has loaded. On a slow line a plain picture of it is already showing (see style.css), so it does not turn. */
+  function arrive() {
+    if (performance.now() < 2500 && scrollY < 50) begun = performance.now();
+    root.classList.add("filming");
+    dispatchEvent(new Event("filming"));
+    wake();
+  }
   function scrolled() {
-    goal = START + (1 - START) * clamp((scrollY - track.offsetTop) / (track.offsetHeight - innerHeight));
+    goal = clamp((scrollY - track.offsetTop) / (track.offsetHeight - innerHeight));
     if (goal === now) return; // below the film the 3D rests
     if (now < 0) now = goal;
     wake();
   }
-  let width = 0;
   function sized() {
-    // Phone address bars change the height all the time; only a new width needs a new layout
-    if (innerWidth !== width || matchMedia("(pointer: fine)").matches) {
-      width = innerWidth;
-      const { clientWidth: cw, clientHeight: ch } = canvas;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-      renderer.setSize(cw, ch, false);
-      camera.aspect = cw / ch;
-      camera.updateProjectionMatrix();
-      tall = camera.aspect < 0.9;
-    }
+    const { clientWidth: cw, clientHeight: ch } = canvas;
+    if (!cw) return; // the film is switched off
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(cw, ch, false);
+    camera.aspect = cw / ch;
+    camera.updateProjectionMatrix();
+    tall = camera.aspect < 0.9;
     scrolled();
-    wake();
+    pose(now);
+    renderer.render(scene, camera); // at once: a new size empties the canvas
   }
   addEventListener("scroll", scrolled, { passive: true });
-  addEventListener("resize", sized);
-  sized();
+  if (matchMedia("(pointer: fine)").matches) {
+    addEventListener("pointermove", (e) => {
+      if (goal > 0.12) return;
+      aim.x = (e.clientX / innerWidth - 0.5) * 0.35;
+      aim.y = (e.clientY / innerHeight - 0.5) * 0.2;
+      wake();
+    }, { passive: true });
+  }
+  // The canvas, not the window: phone address bars change the window all the time
+  new ResizeObserver(sized).observe(canvas);
 }
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   try {
     start();
   } catch (error) {
-    root.classList.remove("film"); // no 3D here: the page stays a normal one with pictures
+    delete root.dataset.film; // no 3D here: the page stays a normal one with pictures
+    root.classList.remove("film");
     console.warn("3D is not available", error);
   }
 }

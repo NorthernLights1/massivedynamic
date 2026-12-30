@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-film="/film/film.js?v=0f216b5a">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,9 +18,9 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<script>(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");else if(!(c?.saveData||/2g/.test(c?.effectiveType))){on("film");}})(document.documentElement)</script>
-<link rel="stylesheet" href="/style.css?v=19d09838">
-<script src="/site.js?v=85421b9b" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
+<script>(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");})(document.documentElement)</script>
+<link rel="stylesheet" href="/style.css?v=d475cec3">
+<script src="/site.js?v=66896c3d" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Massive Dynamic","item":"https://massivedynamic.dev/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://massivedynamic.dev/work/"}]}</script>
 </head>
 <body>
@@ -69,12 +69,17 @@
 <div class="grid"><article class="tile ">
 <div class="tile-text"><h3>Website for a non-profit</h3><p>A WordPress site the organisation's own staff can update with news and events.</p></div>
 <div class="art"><svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path transform="translate(12 12)" d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/></svg></div></article></div></section>
-<div class="track"><div class="stage"><canvas aria-hidden="true"></canvas>
-<section class="beat" data-from="0" data-to="0.35"><h2>In a pharmacy, it's SuqRx.</h2><p>Stock and sales on one phone.</p><div class="phone suqrx"><div class="glass"><img src="/img/suqrx.webp?v=ef9f13b5" width="720" height="1427" alt="SuqRx home screen with today&#39;s takings, sales, and products expired or expiring soon" loading="lazy"></div></div></section>
-<section class="beat side" data-from="0.5" data-to="0.64"><h2>Know what expires before it does.</h2><p>Every batch. Every date.</p></section>
-<section class="beat" data-from="0.73" data-to="0.86"><h2>In a bar, it's ServePoint.</h2><p>Every order, down to the last birr.</p><div class="laptop servepoint"><div class="glass"><img src="/img/servepoint.webp?v=59e12d8a" width="1520" height="870" alt="Till screen listing open tables with the waiter&#39;s name and running total in birr" loading="lazy"></div></div></section>
-<section class="beat" data-from="0.92" data-to="1"><h2>What will yours be?</h2><p>These are a few we have built. The next one is made for you.</p><p class="actions"><a class="btn" href="https://wa.me/251966923563">Message us on WhatsApp</a></p><p class="ways"><a href="tel:+251966923563">+251 966 923 563</a> <a href="https://t.me/+251966923563">Telegram</a> <a href="mailto:temesgen.gebrekidan@massivedynamic.dev">Email</a></p></section>
-</div></div>
+<section class="talk"><div class="wrap"><div><h2>Talk to us</h2><p class="lead">WhatsApp is the quickest way to start. Or fill in the form and we will call you.</p><p class="actions"><a class="btn" href="https://wa.me/251966923563">Message us on WhatsApp</a></p><p class="ways"><a href="tel:+251966923563">+251 966 923 563</a> <a href="https://t.me/+251966923563">Telegram</a> <a href="mailto:temesgen.gebrekidan@massivedynamic.dev">Email</a></p></div><form class="request" method="post" action="/api/request" data-wa="https://wa.me/251966923563">
+<input type="hidden" name="lang" value="en">
+<p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></p>
+<p><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="09…" aria-describedby="f-phone-error" required><span class="error" id="f-phone-error" role="alert" data-text="Please check this number. Write it like 0911 234 567, or start with + and the country code."></span></p>
+<p><label for="f-service">What do you need?</label><select id="f-service" name="service"><option value="custom">Custom software</option><option value="erp">ERP or other ready-made system</option><option value="integration">Connecting systems we already have</option><option value="ai">Adding AI to our systems</option><option value="cloud">Cloud and IT support</option><option value="unsure">Not sure yet</option></select></p>
+<p><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option value="unsure">Not sure yet</option><option value="s">Under 100,000 birr</option><option value="m">100,000 to 500,000 birr</option><option value="l">500,000 to 2 million birr</option><option value="xl">Over 2 million birr</option></select></p>
+<p class="wide"><label for="f-message">What should it do for you?</label><textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea></p>
+<p class="wide actions"><button class="btn">Send request</button> <button class="btn quiet" type="button" data-send-wa hidden>Send it on WhatsApp instead</button></p>
+<p class="wide small">We use these details only to answer your request.</p>
+</form></div></section>
 </main>
 <footer><div class="wrap">
 <div><strong>Massive Dynamic</strong><p>We build software, connect the systems you already have, and add AI to them. For companies in Ethiopia.</p></div>

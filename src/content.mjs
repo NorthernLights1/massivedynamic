@@ -14,12 +14,10 @@ export const T = {
     footer: "We build software, connect the systems you already have, and add AI to them. For companies in Ethiopia.",
     seeWork: "See all our work",
     front: "Software made for your business.",
-    // The film on the work page, scene by scene
+    // The film that opens the home page, after its first scene
     film: [
-      ["In a pharmacy, it's SuqRx.", "Stock and sales on one phone."],
-      ["Know what expires before it does.", "Every batch. Every date."],
-      ["In a bar, it's ServePoint.", "Every order, down to the last birr."],
-      ["What will yours be?", "These are a few we have built. The next one is made for you."],
+      ["Know what expires before it does.", "In a pharmacy, it's SuqRx. Stock and sales on one phone."],
+      ["Every order, down to the last birr.", "In a bar, it's ServePoint."],
     ],
     industries: ["Work by industry", "Every business runs differently. So does what we build."],
     servicesH: "What we do",
@@ -29,11 +27,9 @@ export const T = {
     home: {
       title: "Software company in Ethiopia: integration, ERP and AI",
       desc: "Massive Dynamic builds software, sets up ERP, connects the systems you already have and adds AI to them, for companies in Ethiopia.",
-      // The orders are made up
-      slips: { from: "Handwritten slips.", note: "Sample orders.", total: "Total", unit: "birr", rows: [["Table 2, Abel", 820], ["Table 7, Kaleb", 1500], ["Table 4, Marta", 685], ["Counter, Abel", 200], ["Table 2, Abel", 420], ["Table 7, Kaleb", 630], ["Counter, Abel", 120]] },
       builtH: "Five systems we built",
       // Made-up figures for the wholesale system, which has no picture
-      sheet: { rows: [["Cash", 12400], ["Credit", 8650], ["Consignment", 21300]], note: "Sample figures." },
+      sheet: { rows: [["Cash", 12400], ["Credit", 8650], ["Consignment", 21300]], note: "Sample figures.", unit: "birr" },
       workH: "Things we have built",
       stepsH: "From paper to working system",
       steps: [
@@ -275,10 +271,8 @@ export const T = {
     seeWork: "ሁሉንም ሥራዎቻችንን ይመልከቱ",
     front: "ለድርጅትዎ የሚሠራ ሶፍትዌር።",
     film: [
-      ["በመድኃኒት ቤት፣ SuqRx።", "ክምችት እና ሽያጭ በአንድ ስልክ።"],
-      ["ጊዜው ከማለፉ በፊት ይወቁ።", "እያንዳንዱ ባች። እያንዳንዱ ቀን።"],
-      ["በባር፣ ServePoint።", "እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።"],
-      ["የእርስዎስ ምን ይሆን?", "እነዚህ ከሠራናቸው ጥቂቶቹ ናቸው። ቀጣዩ ለእርስዎ ይሠራል።"],
+      ["ጊዜው ከማለፉ በፊት ይወቁ።", "በመድኃኒት ቤት፣ SuqRx። ክምችት እና ሽያጭ በአንድ ስልክ።"],
+      ["እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።", "በባር፣ ServePoint።"],
     ],
     industries: ["ሥራዎቻችን በዘርፍ", "እያንዳንዱ ድርጅት የራሱ አሠራር አለው። የምንሠራውም እንደዚያው ነው።"],
     servicesH: "የምንሠራው",
@@ -288,9 +282,8 @@ export const T = {
     home: {
       title: "የሶፍትዌር ድርጅት በኢትዮጵያ፦ ሶፍትዌር፣ ERP እና AI",
       desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፣ ERP ይተክላል፣ ያሉትን ሲስተሞች ያገናኛል፣ AI ያስገባል።",
-      slips: { from: "በእጅ የተጻፉ ወረቀቶች።", note: "ትዕዛዞቹ ለናሙና የተፈጠሩ ናቸው።", total: "ጠቅላላ", unit: "ብር", rows: [["ጠረጴዛ 2፣ አቤል", 820], ["ጠረጴዛ 7፣ ካሌብ", 1500], ["ጠረጴዛ 4፣ ማርታ", 685], ["ካውንተር፣ አቤል", 200], ["ጠረጴዛ 2፣ አቤል", 420], ["ጠረጴዛ 7፣ ካሌብ", 630], ["ካውንተር፣ አቤል", 120]] },
       builtH: "የሠራናቸው አምስት ሲስተሞች",
-      sheet: { rows: [["ጥሬ ገንዘብ", 12400], ["ዱቤ", 8650], ["አደራ", 21300]], note: "አሃዞቹ ለናሙና የተፈጠሩ ናቸው።" },
+      sheet: { rows: [["ጥሬ ገንዘብ", 12400], ["ዱቤ", 8650], ["አደራ", 21300]], note: "አሃዞቹ ለናሙና የተፈጠሩ ናቸው።", unit: "ብር" },
       workH: "የሠራናቸው ሲስተሞች",
       stepsH: "ሥራው እንዴት ይሄዳል",
       steps: [

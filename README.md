@@ -44,9 +44,9 @@ Why it is built this way: [design](docs/superpowers/specs/2026-12-28-website-red
 Add it to `WORK` (with a case study) or `SMALLER` in `src/work.mjs` and give it a `category` from `CATEGORIES`.
 The home page and `/work/` pick it up. A new industry is one new line in `CATEGORIES`.
 
-## The 3D film on the work page
+## The 3D film that opens the home page
 
-`src/film.js` uses three.js. The site build does not bundle it, so after a change run:
+`src/film.js` uses three.js. Visitors who stop movement, use the largest text, save data or have a very low screen get the same scenes as plain sections. The site build does not bundle it, so after a change run:
 
 ```sh
 npx -y -p esbuild -p three sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v esbuild)")")" esbuild src/film.js --bundle --minify --format=esm --outfile=public/film/film.js'
@@ -54,7 +54,7 @@ npx -y -p esbuild -p three sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v 
 
 ## Movement on the home page
 
-`src/motion.js` uses GSAP. After a change run the command above with `-p gsap` in place of `-p three`, `src/motion.js` as input and `public/film/motion.js` as output. The page works without it: visitors who ask for less movement, or are on a slow line, get the same content standing still.
+`src/motion.js` uses GSAP. After a change run the command above with `-p gsap` in place of `-p three`, `src/motion.js` as input and `public/film/motion.js` as output. The page works without it: visitors who ask for less movement, or save data, get the same content standing still.
 
 ## Accessibility options
 

@@ -1,7 +1,6 @@
 @font-face { font-family: Inter; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Ethiopic; src: url(/fonts/ethiopic.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+1200-137F; }
 @font-face { font-family: "Ethiopic Front"; src: url(/fonts/ethiopic-front.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: Hand; src: url(/fonts/hand.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Archivo Wide"; src: url(/fonts/archivo-wide.woff2) format("woff2"); font-weight: 500 800; font-display: swap; }
 @view-transition { navigation: auto; }
 
@@ -24,7 +23,7 @@ html:lang(en) :lang(am) { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", s
 body:lang(am) { line-height: 1.75; }
 
 /* Wide letters, like the logo */
-h1, h2, h3, .swap p, .slips b { font-family: "Archivo Wide", Ethiopic, "Noto Sans Ethiopic", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Archivo Wide", Ethiopic, "Noto Sans Ethiopic", system-ui, sans-serif; }
 h1, h2, h3 { margin: 0; font-weight: 680; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
 h1, h2 { font-size: clamp(1.8rem, 3.1vw, 3rem); line-height: 1.1; }
 h3 { font-size: 1.3rem; line-height: 1.2; }
@@ -64,8 +63,8 @@ html:lang(am) .lead { line-height: 1.65; }
 .btn.quiet { background: none; color: inherit; border-color: currentColor; }
 .btn.quiet:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
 /* On black the main button is yellow */
-:is(.dark, .closing, .film:not(.light) .beat) .btn:not(.quiet) { background: var(--sun); border-color: var(--sun); color: var(--ink); }
-:is(.dark, .closing, .film:not(.light) .beat) .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+:is(.dark, .closing) .btn:not(.quiet) { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+:is(.dark, .closing) .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .btn.mini { min-height: 1.9rem; padding: .2rem .85rem; font-size: .8rem; position: relative; }
 .btn.mini::after { content: ""; position: absolute; inset: -.5rem 0; }
 .btn[aria-busy] { opacity: .5; pointer-events: none; }
@@ -105,8 +104,7 @@ html:lang(am) .lead { line-height: 1.65; }
 .contrast footer { border-top: 2px solid #000; }
 .contrast footer a { color: #000; }
 .contrast :is(.top nav, footer) a { text-decoration: underline; }
-.contrast .slip { border-color: #fff; }
-.contrast .film .beat p, .contrast .dark small { color: #fff; }
+.contrast .dark small { color: #fff; }
 .spacing body { line-height: 1.8; letter-spacing: .06em; word-spacing: .16em; }
 .spacing :is(h1, h2, h3, .btn, a, p, li, b) { letter-spacing: .05em; }
 .spacing p + p { margin-top: 1em; }
@@ -162,37 +160,52 @@ html:lang(am) .tile h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
 .home .top .wrap, .home footer .wrap { width: calc(100% - 2 * var(--pad)); }
 /* No ">" here: GSAP wraps the sections it pins */
 .home main section { padding-inline: var(--pad); }
-.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; min-height: calc(100svh - 3.25rem); padding-block: 2rem 3rem; overflow: hidden; }
+.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; min-height: calc(100svh - 3.25rem); padding-block: 2rem 3rem; }
 .opening h1 { font-size: clamp(1.9rem, 3.6vw, 4rem); font-weight: 800; }
 html:lang(am) .opening h1 { font-size: clamp(1.7rem, 3vw, 3.2rem); }
 .opening .twin { margin: 1.3rem 0 .6rem; font-size: 1.2rem; font-weight: 600; line-height: 1.5; }
 .opening .twin:lang(am) { font-family: "Ethiopic Front", "Noto Sans Ethiopic", sans-serif; }
 .opening .lead { max-width: 25rem; }
 .opening .actions { margin-top: 1.6rem; }
-.stack { position: relative; height: min(36rem, 47vw); perspective: 1400px; }
-.tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
-.stack img, .strip img { outline: 1px solid #0b132b1a; outline-offset: -1px; }
-.stack img { position: absolute; border-radius: 14px; box-shadow: 0 24px 54px #0b132b38; }
-.stack img:nth-child(1) { width: 76%; left: 4%; top: 0; }
-.stack img:nth-child(2) { width: 50%; right: 0; top: 25%; }
-.stack img:nth-child(3) { width: 25%; left: -3%; top: 17%; }
+.opening .phone { margin-inline: auto; }
+.strip img { outline: 1px solid #0b132b1a; outline-offset: -1px; }
 /* Hidden until the movement starts, but never longer than 1.2 s on a slow line */
-.moves:not(.arrived) .opening > * { animation: appear .01s 1.2s backwards; }
+.moves:not(.arrived) .opening > .say { animation: appear .01s 1.2s backwards; }
 @keyframes appear { from { visibility: hidden; } }
+/* A visitor opening /#services jumps there. Gliding would add to the jump that src/motion.js makes, and overshoot. */
+.moves:not(.arrived) { scroll-behavior: auto; }
 
-.slips { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; min-height: 100svh; padding-block: 5rem 3rem; background: var(--ink); color: #fff; overflow: hidden; }
-.swap { display: grid; margin-bottom: 1.2rem; }
-.swap > * { grid-area: 1 / 1; font-size: clamp(1.6rem, 2.7vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
-html:lang(am) .swap > * { font-size: clamp(1.5rem, 2.3vw, 2.4rem); line-height: 1.4; letter-spacing: 0; }
-.swap p, .by-hand { visibility: hidden; }
-.moving :is(.swap p, .by-hand) { visibility: visible; }
-.swap p, .slips b { color: var(--sun); }
-.slips ul { list-style: none; padding: 0; }
-.slip { display: grid; border-bottom: 1px solid #ffffff38; border-radius: 3px; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.slip > * { grid-area: 1 / 1; display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1.1rem; }
-.by-hand { font: 500 1.2rem/1.45 Hand, Ethiopic, sans-serif; color: #2440a8; }
-.slips .total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.4rem 1.1rem 0; font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.slips b { font-size: clamp(1.5rem, 2.2vw, 2.3rem); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+/* The two products after the opening */
+.beat:not(.opening) { display: grid; justify-items: center; padding-block: clamp(3.5rem, 8vw, 6rem); text-align: center; }
+.beat h2 + p { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.5; margin: .8rem 0 .4rem; max-width: 27em; text-wrap: balance; }
+html:lang(am) .beat h2 + p { line-height: 1.65; }
+.beat a:not(.btn) { display: inline-block; padding: .3rem 0; font-weight: 600; }
+.beat:not(.opening) :is(img, .laptop) { margin-top: 2.5rem; }
+.beat .laptop img { margin: 0; }
+.beat > img { max-width: 24rem; }
+.beat .laptop { max-width: 44rem; }
+.suqrx-scene { background: var(--ink); color: #fff; }
+.servepoint-scene { background: var(--sun); }
+canvas { display: none; }
+
+/* The film: the same three scenes in one place, moved by the scroll. Classes "film" and "filming" come from build.mjs and src/film.js. */
+.film .track { --night: 0; --sunny: 0; height: 320vh; height: 320lvh; }
+.film .stage { position: sticky; top: 3.25rem; height: calc(100vh - 3.25rem); height: calc(100lvh - 3.25rem); overflow: hidden; background: linear-gradient(to top, var(--sun) calc(var(--sunny) * 100%), color-mix(in srgb, var(--ink) calc(var(--night) * 100%), #fff) 0); }
+.film canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.film .beat { position: absolute; inset: 0; height: calc(100svh - 3.25rem); min-height: 0; align-content: start; background: none; pointer-events: none; }
+.film .beat:not(.opening) { visibility: hidden; padding-block: clamp(2rem, 7svh, 5rem) 0; }
+.film .beat a { pointer-events: auto; }
+.film .beat:not(.opening) :is(img, .laptop) { display: none; }
+/* A plain picture of the phone stands in if the 3D one takes longer than 2.5 s */
+.film:not(.filming) .opening .phone { animation: appear .01s 2.5s backwards; }
+.film.filming .opening .phone { visibility: hidden; }
+.film:not(.filming) canvas { visibility: hidden; }
+@media (min-width: 52.01rem) {
+  .film .beat:is(.opening, .side) { align-content: center; }
+  .film .side { justify-items: start; text-align: left; }
+  .film .side h2 { max-width: 10.6em; }
+  .film .side h2 + p { max-width: 20em; }
+}
 
 .do { padding-block: clamp(4rem, 9vw, 8rem); }
 .do details, .do details:last-child { border: 0; border-bottom: 2px solid var(--ink); interpolate-size: allow-keywords; }
@@ -255,10 +268,6 @@ html:lang(am) .here li { line-height: 1.6; }
 }
 @media (max-width: 52rem) {
   .opening { grid-template-columns: minmax(0, 1fr); gap: 2rem; align-content: start; }
-  .stack { height: 62vw; }
-  .slips { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-content: center; }
-  .slip { font-size: 1rem; }
-  .slip > * { padding: .55rem .8rem; }
   .do details > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .home .here, .closing { grid-template-columns: minmax(0, 1fr); }
   .view-port { scroll-snap-type: x mandatory; }
@@ -278,35 +287,11 @@ html:lang(am) .here li { line-height: 1.6; }
   .strip > *, .strip > .title { width: auto; min-height: 0; }
 }
 
-/* The film. Without 3D or with reduced motion the scenes are ordinary sections with pictures. */
-.track { background: var(--grey); }
-canvas { display: none; }
-.beat { padding: clamp(3.5rem, 8vw, 6rem) 1.4rem; text-align: center; }
-.beat p { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.4; margin-top: .8rem; color: var(--soft); text-wrap: balance; }
-html:lang(am) .beat p { line-height: 1.6; }
-.beat p.actions { justify-content: center; font-size: 1.0625rem; margin-top: 1.4rem; }
-.beat p.ways { justify-content: center; font-size: 1rem; }
-.beat .phone, .beat .laptop { margin: 2.5rem auto 0; }
-.beat .laptop { max-width: 44rem; }
-.film { --white: 0; }
-.film .track { height: 400vh; height: 400lvh; background: var(--ink); }
-.film .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: color-mix(in srgb, #fff calc(var(--white) * 100%), var(--ink)); color: #fff; }
-.film canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.film .beat { position: absolute; inset: 0; height: 100svh; padding: clamp(5rem, 13svh, 8.5rem) 1.4rem 2rem; pointer-events: none; }
-.film .beat:not(:first-of-type) { visibility: hidden; }
-.film .beat a { pointer-events: auto; }
-.film .beat :is(.phone, .laptop) { display: none; }
-.film .beat p { color: #c9ccd6; }
-.film.light .stage { color: var(--ink); }
-.film.light .beat p { color: var(--soft); }
 @media (min-width: 56rem) {
-  .film .side { text-align: left; padding: 0 0 0 max(3rem, (100% - 70rem) / 2); display: grid; align-content: center; justify-items: start; }
-  .film .side h2 { max-width: 10.6em; }
   .case .hero { flex-direction: row; align-items: center; padding-inline: max(1.375rem, (100% - 70rem) / 2); border-radius: 0; }
   .case .hero > * { flex: 1; }
   .case .hero .art { align-self: stretch; align-items: center; }
 }
-@media (max-width: 24rem) { .film:lang(en) .beat h2 { font-size: 2.05rem; } .film .beat { padding-top: 4.4rem; } }
 
 /* Parts of a page, and jumps between industries */
 .part { padding-top: clamp(3rem, 6vw, 5rem); }
@@ -460,6 +445,5 @@ footer p { max-width: 36ch; margin-top: .3rem; }
 /* Very large text on a very narrow screen: break words rather than push the page sideways */
 @media (max-width: 22rem) {
   body { overflow-wrap: anywhere; }
-  .top nav a, .js .top nav a, .slips b { white-space: normal; }
-  .slip > * { padding-inline: 0; }
+  .top nav a, .js .top nav a { white-space: normal; }
 }

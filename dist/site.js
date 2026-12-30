@@ -13,16 +13,16 @@ const asksCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const calm = root.classList.contains("still");
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
-// The 3D film is large, so it loads only when the visitor comes near it
-let filming = false;
+// The 3D film that opens the home page. Without it the same scenes are ordinary sections with pictures.
 const film = () => {
-  if (filming) return;
-  filming = true;
-  new IntersectionObserver((entries, near) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    near.disconnect();
-    import(root.dataset.film).catch(() => root.classList.remove("film"));
-  }, { rootMargin: "1500px" }).observe(document.querySelector(".track"));
+  import(root.dataset.film).catch(() => {
+    delete root.dataset.film;
+    root.classList.remove("film");
+  });
+  // Still loading after 4 s: show the plain sections, unless the visitor is already past them
+  setTimeout(() => {
+    if (!root.classList.contains("filming") && scrollY < document.querySelector(".track").offsetHeight) root.classList.remove("film");
+  }, 4000);
 };
 if (root.classList.contains("film")) film();
 
@@ -39,6 +39,23 @@ const show = ({ size = 0, contrast, spacing, still }) => {
 };
 view.elements.still.disabled = asksCalm; // already asked for in the device's own settings
 show(saved());
+// The film needs movement, and room for its words: not with the largest text or on a very low screen
+const setFilm = () => {
+  if (!root.dataset.film) return;
+  const on = !view.elements.still.checked && view.elements.size.value !== "2" && innerHeight >= 500;
+  root.classList.toggle("film", on);
+  if (on && !root.classList.contains("filming")) film();
+};
+// src/film.js is ready. If the plain sections came first, switch only while the visitor is still at the top.
+addEventListener("filming", () => scrollY < 50 && setFilm());
+const line = navigator.connection;
+const slow = line?.saveData || line?.effectiveType === "slow-2g"; // the same rule as in build.mjs
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === width) return; // only a phone's address bar
+  width = innerWidth;
+  if (!slow) setFilm();
+});
 const apply = () => {
   const { size, contrast, spacing, still } = view.elements;
   const wasStill = root.classList.contains("still");
@@ -49,11 +66,8 @@ const apply = () => {
   try {
     localStorage.view = JSON.stringify({ size: Number(size.value), contrast: contrast.checked, spacing: spacing.checked, still: still.checked && !asksCalm });
   } catch { /* private window: the choice lasts for this page */ }
+  if (!slow || wasStill !== still.checked) setFilm();
   if (wasStill === still.checked) return;
-  if (root.dataset.film) {
-    root.classList.toggle("film", !still.checked);
-    if (!still.checked) film();
-  }
   if (root.dataset.motion) {
     if (!still.checked) import(root.dataset.motion).catch(() => {});
     dispatchEvent(new CustomEvent("movement", { detail: !still.checked }));
