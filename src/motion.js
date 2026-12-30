@@ -16,7 +16,8 @@ const inTime = () => performance.now() < 1200;
 if (document.readyState === "loading") await new Promise((r) => addEventListener("DOMContentLoaded", r, { once: true }));
 await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]);
 
-gsap.matchMedia().add({ wide: "(min-width: 52.01rem)", narrow: "(max-width: 52rem)", ok: "(prefers-reduced-motion: no-preference)" }, ({ conditions: { wide, ok } }) => {
+const media = gsap.matchMedia();
+const play = () => media.add({ wide: "(min-width: 52.01rem)", narrow: "(max-width: 52rem)", ok: "(prefers-reduced-motion: no-preference)" }, ({ conditions: { wide, ok } }) => {
   if (!ok) return;
   root.classList.add("moving");
   const undo = [() => root.classList.remove("moving")];
@@ -44,38 +45,43 @@ gsap.matchMedia().add({ wide: "(min-width: 52.01rem)", narrow: "(max-width: 52re
   const slips = all(".slip"), sum = $(".slips .total span"), end = Number(sum.dataset.sum), shown = sum.textContent;
   const reach = wide ? 1 : 0.35, count = { n: 0 };
   undo.push(() => { sum.textContent = shown; });
-  gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: ".slips", start: "top top", end: "+=170%", pin: true, scrub: 0.5 } })
-    .from(slips, { x: (i) => [-620, 120, -780, 180, -420, 40, -700][i] * reach, y: (i) => [90, -150, 150, 60, 190, -260, -120][i], rotation: (i) => [-14, 11, 8, -17, 19, -9, 13][i], stagger: 0.07, duration: 1.2 }, 0.25)
-    .fromTo(slips, { backgroundColor: "#ffffff" }, { backgroundColor: "rgba(255,255,255,0)", stagger: 0.07, duration: 0.4 }, 1.05)
-    .to(".slip .by-hand", { autoAlpha: 0, stagger: 0.07, duration: 0.3 }, 1.05)
-    .from(".slip .typed", { autoAlpha: 0, stagger: 0.07, duration: 0.3 }, 1.15)
-    .to(".swap p", { yPercent: -60, autoAlpha: 0, duration: 0.4 }, 0.95)
-    .from(".swap h2", { yPercent: 60, autoAlpha: 0, duration: 0.5 }, 1.2)
-    .fromTo(count, { n: 0 }, { n: end, duration: 0.9, ease: "none", onUpdate: () => { sum.textContent = Math.round(count.n).toLocaleString("en"); } }, 1.05)
-    .to({}, { duration: 0.35 });
+  gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: ".slips", start: "top top", end: "+=120%", pin: true, scrub: 0.5 } })
+    .from(slips, { x: (i) => [-40, 70, -60, 50, -30, 60, -50][i] * reach, y: (i, el) => ([3, 0, 5, 1, 6, 2, 4][i] - i) * el.offsetHeight, rotation: (i) => [-9, 8, 7, -8, 3, -7, 8][i] * (wide ? 1 : 0.8), stagger: 0.07, duration: 1.2 }, 0.05)
+    .fromTo(slips, { backgroundColor: "#ffffff" }, { backgroundColor: "rgba(255,255,255,0)", stagger: 0.07, duration: 0.4 }, 0.85)
+    .to(".slip .by-hand", { autoAlpha: 0, stagger: 0.07, duration: 0.3 }, 0.85)
+    .from(".slip .typed", { autoAlpha: 0, stagger: 0.07, duration: 0.3 }, 0.95)
+    .to(".swap p", { yPercent: -60, autoAlpha: 0, duration: 0.4 }, 0.75)
+    .from(".swap h2", { yPercent: 60, autoAlpha: 0, duration: 0.5 }, 1)
+    .fromTo(count, { n: 0 }, { n: end, duration: 0.9, ease: "none", onUpdate: () => { sum.textContent = Math.round(count.n).toLocaleString("en"); } }, 0.85)
+    .to({}, { duration: 0.25 });
 
   if (wide) {
     // 3. The projects slide sideways while the page scrolls
     const reel = $(".reel"), strip = $(".strip"), far = () => strip.scrollWidth - innerWidth;
-    const pan = gsap.to(strip, { x: () => -far(), ease: "none", scrollTrigger: { trigger: reel, start: "top top", end: () => `+=${far() * 0.8}`, pin: true, scrub: 0.5, invalidateOnRefresh: true } });
+    const pan = gsap.to(strip, { x: () => -far(), ease: "none", scrollTrigger: { trigger: reel, start: "top top", end: () => `+=${far() * 0.55}`, pin: true, scrub: 0.5, invalidateOnRefresh: true } });
     all(".strip img").forEach((img) => gsap.fromTo(img, { rotation: 9, yPercent: 16, scale: 0.86 }, { rotation: -3, yPercent: -4, scale: 1.04, ease: "none", scrollTrigger: { trigger: img, containerAnimation: pan, start: "left right", end: "right left", scrub: true } }));
-    // Tabbing to a link that is off to the side brings its project into view
-    const follow = (e) => {
+    const bring = (project, behavior) => {
       const { start, end: stop } = pan.scrollTrigger;
-      if (e.target.matches(":focus-visible")) scrollTo({ top: start + Math.min(1, e.target.closest("article").offsetLeft / far()) * (stop - start), behavior: "instant" });
+      const left = project.offsetLeft - (innerWidth - project.offsetWidth) / 2;
+      scrollTo({ top: start + gsap.utils.clamp(0, 1, left / far()) * (stop - start), behavior });
+    };
+    // Tabbing to a link that is off to the side brings its project into view
+    const follow = (e) => e.target.matches(":focus-visible") && bring(e.target.closest("article, .title"), "instant");
+    // The project names under the strip
+    const pick = (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      e.preventDefault();
+      bring(document.getElementById(link.hash.slice(1)), "smooth");
     };
     strip.addEventListener("focusin", follow);
-    undo.push(() => strip.removeEventListener("focusin", follow));
+    $(".jump").addEventListener("click", pick);
+    undo.push(() => { strip.removeEventListener("focusin", follow); $(".jump").removeEventListener("click", pick); });
 
     // 4. A line joins the four steps
     gsap.from(".route path", { drawSVG: 0, ease: "none", scrollTrigger: { trigger: ".route svg", start: "top 80%", end: "top 25%", scrub: 0.5 } });
     gsap.from(".route circle", { scale: 0, transformOrigin: "center", stagger: 0.25, ease: "back.out(2)", scrollTrigger: { trigger: ".route svg", start: "top 75%", end: "top 30%", scrub: 0.5 } });
   }
-
-  // 5. The last words drop into place
-  const last = SplitText.create(".closing h2", { type: "words,chars" });
-  undo.push(() => last.revert());
-  gsap.from(last.chars, { yPercent: (i) => (i % 2 ? -130 : 130), rotation: (i) => (i % 2 ? 25 : -25), autoAlpha: 0, stagger: 0.04, ease: "back.out(1.6)", duration: 0.9, scrollTrigger: { trigger: ".closing", start: "top 60%" } });
 
   // Opening a service moves everything below it
   let wait;
@@ -91,4 +97,10 @@ gsap.matchMedia().add({ wide: "(min-width: 52.01rem)", narrow: "(max-width: 52re
   }
   first = false;
   return () => undo.forEach((f) => f());
+});
+if (!root.classList.contains("still")) play();
+// The visitor stops or restarts movement in the accessibility options
+addEventListener("movement", ({ detail: on }) => {
+  media.revert();
+  if (on) play();
 });

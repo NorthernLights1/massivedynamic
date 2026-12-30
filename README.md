@@ -55,3 +55,8 @@ npx -y -p esbuild -p three sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v 
 ## Movement on the home page
 
 `src/motion.js` uses GSAP. After a change run the command above with `-p gsap` in place of `-p three`, `src/motion.js` as input and `public/film/motion.js` as output. The page works without it: visitors who ask for less movement, or are on a slow line, get the same content standing still.
+
+## Accessibility options
+
+The round button in the header sets text size, contrast, spacing and movement. `start` in `build.mjs` applies the saved choices before the page is drawn, `public/site.js` handles changes, and the looks are the `.size-*`, `.contrast`, `.spacing` and `.still` rules in `src/style.css`.
+The `/accessibility/` page says what was checked. Keep it true when the site changes.

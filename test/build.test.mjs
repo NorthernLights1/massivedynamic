@@ -80,6 +80,14 @@ test("every page offers a call and WhatsApp", () => {
   }
 });
 
+test("every page has the accessibility options and a link to what was checked", () => {
+  for (const { file, html } of pages) {
+    assert.match(html, /popovertarget="view" aria-label="[^"]+"/, file);
+    for (const name of ["size", "contrast", "spacing", "still"]) assert.ok(html.includes(`name="${name}"`), `${file} lacks ${name}`);
+    assert.match(html, /href="(\/am)?\/accessibility\/"/, file);
+  }
+});
+
 test("no placeholder text or private names", () => {
   // .private-names is not in git: one client or confidential name per line that must never be published.
   const list = join(root, ".private-names");

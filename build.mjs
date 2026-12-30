@@ -20,8 +20,17 @@ writeFileSync(join(dist, "site.js"), `${normalisePhone}\n${readFileSync(join(roo
 const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
   `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
-/** Runs before the page is drawn. Movement is only for visitors who allow it and are not on a slow or metered line. */
-const start = (film, home) => `document.documentElement.classList.add("js")${film || home ? `;if(!(matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))){document.documentElement.classList.add("${film ? "film" : "moves"}")${home ? ';import("/film/motion.js").catch(()=>document.documentElement.classList.remove("moves"))' : ""}}` : ""}`;
+/** Runs before the page is drawn: the visitor's saved choices, then movement if they allow it and are not on a slow or metered line. */
+const start = (moves) => `(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");${moves ? `else if(!(c?.saveData||/2g/.test(c?.effectiveType))){on("${moves}");${moves === "moves" ? 'import(d.dataset.motion).catch(()=>d.classList.remove("moves"))' : ""}}` : ""}})(document.documentElement)`;
+const viewPanel = (lang) => {
+  const v = T[lang].view;
+  return `<button class="view-open" type="button" popovertarget="view" aria-label="${v.open}" title="${v.open}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle class="dot" cx="12" cy="6.7" r="1.7"/><path d="M6.5 9.8c3.6 1.2 7.4 1.2 11 0M12 10.7v3.6M12 14.3l-2.6 4.4M12 14.3l2.6 4.4"/></svg></button>
+<form class="view" id="view" popover aria-labelledby="view-h"><h2 id="view-h">${v.h}</h2>
+<fieldset><legend>${v.size}</legend>${v.sizes.map((name, i) => `<label class="s${i}"><input type="radio" name="size" value="${i}"${i ? "" : " checked"}><span>${name}</span></label>`).join("")}</fieldset>
+${["contrast", "spacing", "still"].map((k) => `<label class="tick"><input type="checkbox" name="${k}"><span>${v[k]}</span></label>`).join("")}
+<p class="actions"><button class="btn quiet" type="reset">${v.reset}</button><button class="btn" type="button" popovertarget="view" popovertargetaction="hide">${v.close}</button></p>
+<p><a href="${base(lang)}/accessibility/">${v.about}</a></p></form>`;
+};
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const pages = [];
 
@@ -55,7 +64,7 @@ function page(lang, path, { title, desc, body, ld = [], both = true, index = tru
     .map(([k, href]) => `<a href="${href}"${href === `${b}${path}` ? ' aria-current="page"' : ""}>${t.nav[k]}</a>`)
     .join("");
   const html = `<!doctype html>
-<html lang="${lang}"${film ? ' data-film="/film/film.js"' : ""}>
+<html lang="${lang}"${film ? ' data-film="/film/film.js"' : ""}${home ? ' data-motion="/film/motion.js"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,7 +83,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>${start(film, home)}</script>
+<script>${start(film ? "film" : home && "moves")}</script>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
@@ -86,6 +95,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.nav.menu}"><i></i><i></i></button>
 <nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a><a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a></nav>
 <a class="btn mini" href="${WHATSAPP}">${t.whatsapp}</a>
+${viewPanel(lang)}
 </div></header>
 <main id="main">
 ${body}
@@ -93,7 +103,7 @@ ${body}
 <footer><div class="wrap">
 <div><strong>Massive Dynamic</strong><p>${t.footer}</p></div>
 <ul>${Object.entries(t.services).map(([slug, s]) => `<li><a href="${b}/services/${slug}/">${s.name}</a></li>`).join("")}</ul>
-<ul><li><a href="tel:${PHONE}">${PHONE_LABEL}</a></li><li><a href="${WHATSAPP}">WhatsApp</a></li><li><a href="${b}/contact/">${t.quote}</a></li></ul>
+<ul><li><a href="tel:${PHONE}">${PHONE_LABEL}</a></li><li><a href="${WHATSAPP}">WhatsApp</a></li><li><a href="${b}/contact/">${t.quote}</a></li><li><a href="${b}/accessibility/">${t.view.h}</a></li></ul>
 </div></footer>
 </body>
 </html>
@@ -187,6 +197,8 @@ for (const lang of ["en", "am"]) {
   const t = T[lang];
   const b = base(lang);
   const h = t.home;
+  const built = ["servepoint", "suqrx", "clinic", "real-time-bingo", "pharmacy-wholesale"].map(work);
+  const here = t.services["custom-software-development-ethiopia"].sections[2]; // "Made for conditions here"
   const ordered = h.slips.rows.reduce((sum, [, n]) => sum + n, 0);
 
   page(lang, "/", {
@@ -194,17 +206,19 @@ for (const lang of ["en", "am"]) {
     ld: [business],
     home: true,
     body: `<section class="opening"><div class="say"><h1>${t.front}</h1><p class="twin" lang="${lang === "en" ? "am" : "en"}">${T[lang === "en" ? "am" : "en"].front}</p><p class="lead">${t.footer}</p>
-<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a></p></div>
+<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="#work">${t.work.h1}</a></p></div>
 <div class="stack"><div class="tilt">${["servepoint", "clinic", "suqrx"].map((slug) => shot(work(slug).image, true)).join("")}</div></div></section>
 <section class="slips"><div><div class="swap"><p aria-hidden="true">${h.slips.from}</p><h2>${esc(work("servepoint").line[lang])}</h2></div><p class="lead">${esc(work("servepoint").summary[lang])} ${h.slips.note}</p></div>
 <div><ul>${h.slips.rows.map(([who, n]) => `<li class="slip"><span class="by-hand" aria-hidden="true"><span>${who}</span><span>${n}</span></span><span class="typed"><span>${who}</span><span>${n.toLocaleString("en")}</span></span></li>`).join("")}</ul>
 <p class="total">${h.slips.total} <b><span data-sum="${ordered}">${ordered.toLocaleString("en")}</span> ${h.slips.unit}</b></p></div></section>
 <section class="do" id="services" aria-label="${t.servicesH}">${Object.entries(t.services).map(([slug, s], i) => `<details name="service"${i ? "" : " open"}><summary><h2>${s.name}</h2></summary><div><p>${s.lead}</p><p><a href="${b}/services/${slug}/" aria-label="${t.learn}: ${esc(s.name)}">${t.learn}</a></p></div></details>`).join("")}</section>
-<section class="reel" tabindex="0" aria-label="${h.builtH}"><div class="strip"><div class="title"><h2>${h.builtH}</h2><p><a href="${b}/work/">${t.seeWork}</a></p></div>
-${["servepoint", "suqrx", "clinic", "real-time-bingo", "pharmacy-wholesale"].map(work).map((w) => `<article><div><h3>${esc(w.name)}</h3><p>${esc(w.summary[lang])}${w.status ? ` ${esc(w.status[lang])}` : ""}</p><p><a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</p></div>${w.image ? shot(w.image) : ""}</article>`).join("\n")}</div></section>
+<section class="reel" id="work"><div class="view-port" tabindex="0" role="group" aria-label="${h.builtH}"><div class="strip"><div class="title"><h2>${h.builtH}</h2><p><a href="${b}/work/">${t.seeWork}</a></p></div>
+${built.map((w) => `<article id="${w.slug}"><div><h3>${esc(w.name)}</h3><p>${esc(w.summary[lang])}${w.status ? ` ${esc(w.status[lang])}` : ""}</p><p><a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</p></div>${w.image ? shot(w.image) : `<div class="sheet"><dl>${h.sheet.rows.map(([k, n]) => `<div><dt>${k}</dt><dd>${n.toLocaleString("en")} ${h.slips.unit}</dd></div>`).join("")}</dl><p>${h.sheet.note}</p></div>`}</article>`).join("\n")}</div></div>
+<nav class="jump" aria-label="${h.builtH}">${built.map((w) => `<a href="#${w.slug}">${esc(w.name)}</a>`).join("")}</nav></section>
+<section class="here"><h2>${here[0]}</h2><ul>${here[1].map((i) => `<li>${i}</li>`).join("")}</ul></section>
 <section class="route"><h2>${h.stepsH}</h2><svg viewBox="0 0 1200 170" aria-hidden="true"><path d="M20 120C120 10 220 10 320 90S520 170 620 90 820 0 920 70 1080 140 1180 40"/><circle cx="20" cy="120" r="15"/><circle cx="320" cy="90" r="15"/><circle cx="620" cy="90" r="15"/><circle cx="920" cy="70" r="15"/></svg>
 <ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></section>
-<section class="closing"><h2>${t.contact.h1}</h2><p><a class="number" href="tel:${PHONE}">${PHONE_LABEL}</a></p><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p></section>`,
+<section class="closing"><div><h2>${t.contact.h1}</h2><p class="lead">${h.contactH}</p></div><div><p><a class="number" href="tel:${PHONE}">${PHONE_LABEL}</a></p><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p></div></section>`,
   });
 
   for (const [slug, s] of Object.entries(t.services)) {
@@ -240,6 +254,12 @@ ${film(lang)}`,
     ...t.contact,
     ld: [business],
     body: talk(lang, undefined, "h1"),
+  });
+
+  page(lang, "/accessibility/", {
+    ...t.access,
+    body: `<section class="wrap intro"><h1>${t.access.h1}</h1><p class="lead">${t.access.lead}</p></section>
+<section class="wrap bento">${t.access.sections.map(([title, items]) => `<div><h2>${title}</h2>${list(items)}</div>`).join("")}<div class="wide help"><p class="lead">${t.access.after}</p>${contactButtons(lang)}</div></section>`,
   });
 
   page(lang, "/contact/sent/", {

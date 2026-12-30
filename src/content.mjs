@@ -3,6 +3,8 @@ export const T = {
   en: {
     nav: { services: "Services", work: "Work", contact: "Contact", menu: "Menu" },
     skip: "Skip to content",
+    // The accessibility panel, saved on the visitor's device
+    view: { open: "Accessibility options", h: "Accessibility", size: "Text size", sizes: ["Normal", "Large", "Largest"], contrast: "High contrast", spacing: "More space in text", still: "Stop movement", reset: "Reset", close: "Close", about: "About accessibility on this site" },
     call: "Call",
     whatsapp: "WhatsApp",
     whatsappLong: "Message us on WhatsApp",
@@ -28,6 +30,8 @@ export const T = {
       // The orders are made up
       slips: { from: "Handwritten slips.", note: "Sample orders.", total: "Total", unit: "birr", rows: [["Table 2, Abel", 820], ["Table 7, Kaleb", 1500], ["Table 4, Marta", 685], ["Counter, Abel", 200], ["Table 2, Abel", 420], ["Table 7, Kaleb", 630], ["Counter, Abel", 120]] },
       builtH: "Five systems we built",
+      // Made-up figures for the wholesale system, which has no picture
+      sheet: { rows: [["Cash", 12400], ["Credit", 8650], ["Consignment", 21300]], note: "Sample figures." },
       workH: "Things we have built",
       stepsH: "From paper to working system",
       steps: [
@@ -176,12 +180,25 @@ export const T = {
       wa: "Send it on WhatsApp instead",
       privacy: "We use these details only to answer your request.",
     },
+    access: {
+      title: "Accessibility on this website",
+      desc: "How to change text size, contrast and movement on massivedynamic.dev, what we have checked against WCAG 2.2, and what still falls short.",
+      h1: "Accessibility",
+      lead: "We want everyone to be able to use this website. We work towards level AA of WCAG 2.2, the international standard for accessible websites.",
+      sections: [
+        ["Change how it looks", ["Open the accessibility options with the round button at the top of any page.", "Make the text larger, raise the contrast, add space to the text, or stop all movement.", "Your choices are kept on this device only."]],
+        ["What we check", ["Every page with an automatic WCAG checker, at computer and phone width.", "The menu, links and form with only a keyboard.", "Text at twice its size, and screens as narrow as 320 pixels."]],
+        ["What still falls short", ["The full project stories are in English only.", "Product screens are pictures with small text. Each has a short description.", "People who use screen readers every day have not tested the site yet."]],
+      ],
+      after: "Is something hard to use? Tell us and we will help you, and fix it.",
+    },
     sent: { title: "Request sent", desc: "Your request has been sent to Massive Dynamic.", h1: "Request sent", lead: "We will call the number you gave us. If it is urgent, message us on WhatsApp." },
   },
 
   am: {
     nav: { services: "አገልግሎቶች", work: "ሥራዎቻችን", contact: "ያግኙን", menu: "ማውጫ" },
     skip: "ወደ ይዘቱ ይሂዱ",
+    view: { open: "የተደራሽነት አማራጮች", h: "ተደራሽነት", size: "የጽሑፍ መጠን", sizes: ["መደበኛ", "ትልቅ", "በጣም ትልቅ"], contrast: "ከፍተኛ ንፅፅር", spacing: "ሰፊ የጽሑፍ ክፍተት", still: "እንቅስቃሴን አቁም", reset: "ወደ መደበኛ መልስ", close: "ዝጋ", about: "ስለ ድረ-ገጹ ተደራሽነት" },
     call: "ይደውሉ",
     whatsapp: "WhatsApp",
     whatsappLong: "በWhatsApp ይጻፉልን",
@@ -205,6 +222,7 @@ export const T = {
       desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፤ ERP፣ የሂሳብ እና የሰው ኃይል ሲስተሞችን ይተክላል። ይደውሉ ወይም በWhatsApp ይጻፉ፦ +251 966 923 563",
       slips: { from: "በእጅ የተጻፉ ወረቀቶች።", note: "ትዕዛዞቹ ለናሙና የተፈጠሩ ናቸው።", total: "ጠቅላላ", unit: "ብር", rows: [["ጠረጴዛ 2፣ አቤል", 820], ["ጠረጴዛ 7፣ ካሌብ", 1500], ["ጠረጴዛ 4፣ ማርታ", 685], ["ካውንተር፣ አቤል", 200], ["ጠረጴዛ 2፣ አቤል", 420], ["ጠረጴዛ 7፣ ካሌብ", 630], ["ካውንተር፣ አቤል", 120]] },
       builtH: "የሠራናቸው አምስት ሲስተሞች",
+      sheet: { rows: [["ጥሬ ገንዘብ", 12400], ["ዱቤ", 8650], ["አደራ", 21300]], note: "አሃዞቹ ለናሙና የተፈጠሩ ናቸው።" },
       workH: "የሠራናቸው ሲስተሞች",
       stepsH: "ሥራው እንዴት ይሄዳል",
       steps: [
@@ -351,6 +369,18 @@ export const T = {
       send: "ጥያቄውን ላክ",
       wa: "በWhatsApp ላክ",
       privacy: "ይህንን መረጃ የምንጠቀመው ለጥያቄዎ መልስ ለመስጠት ብቻ ነው።",
+    },
+    access: {
+      title: "የዚህ ድረ-ገጽ ተደራሽነት",
+      desc: "በmassivedynamic.dev ላይ የጽሑፍ መጠንን፣ ንፅፅርን እና እንቅስቃሴን እንዴት እንደሚቀይሩ፣ በWCAG 2.2 መሠረት ያረጋገጥነው እና ገና የቀረው።",
+      h1: "ተደራሽነት",
+      lead: "ይህን ድረ-ገጽ ሁሉም ሰው እንዲጠቀምበት እንፈልጋለን። ለተደራሽ ድረ-ገጾች ዓለም አቀፍ መስፈርት የሆነውን WCAG 2.2 ደረጃ AA ለማሟላት እንሠራለን።",
+      sections: [
+        ["ገጹን ለእርስዎ እንዲመች ያድርጉ", ["በማንኛውም ገጽ ላይ ከላይ ያለውን ክብ ቁልፍ በመጫን የተደራሽነት አማራጮችን ይክፈቱ።", "ጽሑፉን ማተለቅ፣ ንፅፅሩን መጨመር፣ የጽሑፉን ክፍተት ማስፋት ወይም እንቅስቃሴን ማቆም ይችላሉ።", "ምርጫዎ የሚቀመጠው በዚህ መሣሪያ ላይ ብቻ ነው።"]],
+        ["የምናረጋግጠው", ["እያንዳንዱን ገጽ በኮምፒውተር እና በስልክ ስፋት በWCAG አውቶማቲክ መመርመሪያ።", "ማውጫውን፣ ሊንኮቹን እና ቅጹን በኪቦርድ ብቻ።", "ጽሑፉን በእጥፍ መጠን፣ እና እስከ 320 ፒክሰል የሚጠብ ስክሪን።"]],
+        ["ገና የቀረው", ["የሥራዎቻችን ሙሉ ዝርዝር በእንግሊዝኛ ብቻ ነው።", "የሲስተሞቹ ምስሎች ትንንሽ ጽሑፍ አላቸው። እያንዳንዱ አጭር መግለጫ አለው።", "ስክሪን ሪደር በየቀኑ የሚጠቀሙ ሰዎች ድረ-ገጹን ገና አልሞከሩትም።"]],
+      ],
+      after: "ለመጠቀም የከበደዎት ነገር አለ? ይንገሩን፤ እንረዳዎታለን፣ እናስተካክለዋለንም።",
     },
     sent: { title: "ጥያቄዎ ተልኳል", desc: "ጥያቄዎ ለማሲቭ ዳይናሚክ ተልኳል።", h1: "ጥያቄዎ ተልኳል", lead: "በሰጡን ስልክ ቁጥር እንደውላለን። አስቸኳይ ከሆነ በWhatsApp ይጻፉልን።" },
   },

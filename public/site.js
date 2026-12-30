@@ -1,15 +1,74 @@
 // Everything here is an extra: the pages read, link and send without it.
 const root = document.documentElement;
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const asksCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = root.classList.contains("still");
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
 // The 3D film is large, so it loads only when the visitor comes near it
-if (root.classList.contains("film")) {
+let filming = false;
+const film = () => {
+  if (filming) return;
+  filming = true;
   new IntersectionObserver((entries, near) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     near.disconnect();
     import(root.dataset.film).catch(() => root.classList.remove("film"));
   }, { rootMargin: "1500px" }).observe(document.querySelector(".track"));
+};
+if (root.classList.contains("film")) film();
+
+// Accessibility options: applied at once, and kept for the next page. The first script in the page reads them back.
+const view = document.getElementById("view");
+const saved = () => {
+  try { return JSON.parse(localStorage.view) || {}; } catch { return {}; }
+};
+const show = ({ size = 0, contrast, spacing, still }) => {
+  view.elements.size.value = size;
+  view.elements.contrast.checked = contrast;
+  view.elements.spacing.checked = spacing;
+  view.elements.still.checked = still || asksCalm;
+};
+view.elements.still.disabled = asksCalm; // already asked for in the device's own settings
+show(saved());
+const apply = () => {
+  const { size, contrast, spacing, still } = view.elements;
+  const wasStill = root.classList.contains("still");
+  for (const i of [1, 2]) root.classList.toggle(`size-${i}`, size.value === String(i));
+  root.classList.toggle("contrast", contrast.checked);
+  root.classList.toggle("spacing", spacing.checked);
+  root.classList.toggle("still", still.checked);
+  try {
+    localStorage.view = JSON.stringify({ size: Number(size.value), contrast: contrast.checked, spacing: spacing.checked, still: still.checked && !asksCalm });
+  } catch { /* private window: the choice lasts for this page */ }
+  if (wasStill === still.checked) return;
+  if (root.dataset.film) {
+    root.classList.toggle("film", !still.checked);
+    if (!still.checked) film();
+  }
+  if (root.dataset.motion) {
+    if (!still.checked) import(root.dataset.motion).catch(() => {});
+    dispatchEvent(new CustomEvent("movement", { detail: !still.checked }));
+  }
+};
+view.addEventListener("change", apply);
+view.addEventListener("submit", (e) => e.preventDefault());
+view.addEventListener("reset", (e) => {
+  e.preventDefault();
+  show({});
+  apply();
+});
+
+// The bar under the projects marks the one in the middle of the screen
+const jump = document.querySelector(".jump");
+if (jump) {
+  const middle = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const link = jump.querySelector(`[href="#${target.id}"]`);
+      if (isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-49% -50%" });
+  for (const el of document.querySelectorAll(".strip article")) middle.observe(el);
 }
 
 // Menu on phones
