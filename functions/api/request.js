@@ -77,11 +77,16 @@ export async function onRequestPost({ request, env }) {
     return page(400, lang, t.invalid, t.invalidBody, `<a class="btn" href="${t.contact}">${t.back}</a>`);
   }
 
+  let code = "network"; // shown on the failure page, so the owner can tell what to fix
   try {
-    if (!env.RESEND_API_KEY || !env.REQUEST_TO) throw new Error("RESEND_API_KEY or REQUEST_TO is not set");
+    for (const [key, short] of [["RESEND_API_KEY", "no-key"], ["REQUEST_TO", "no-recipient"]]) {
+      if (env[key]) continue;
+      code = short;
+      throw new Error(`${key} is not set`);
+    }
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json", "user-agent": "massivedynamic-website" }, // Resend refuses requests without a user-agent
       body: JSON.stringify({
         from: "Massive Dynamic website <requests@massivedynamic.dev>",
         to: [env.REQUEST_TO],
@@ -99,7 +104,10 @@ export async function onRequestPost({ request, env }) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) throw new Error(`Resend answered ${res.status}`);
+    if (!res.ok) {
+      code = `mail-${res.status}`;
+      throw new Error(`Resend answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    }
   } catch (error) {
     console.error("request form:", error.message);
     // Keep the link short enough for every browser; the visitor can add the rest in the chat.
@@ -109,7 +117,7 @@ export async function onRequestPost({ request, env }) {
       lang,
       t.failed,
       t.failedBody,
-      `<a class="btn" href="${esc(`${WHATSAPP}?text=${encodeURIComponent(text.toWellFormed?.() ?? text)}`)}">${t.whatsapp}</a> <a class="btn quiet" href="tel:${PHONE}">${t.call} ${PHONE_LABEL}</a>`,
+      `<a class="btn" href="${esc(`${WHATSAPP}?text=${encodeURIComponent(text.toWellFormed?.() ?? text)}`)}">${t.whatsapp}</a> <a class="btn quiet" href="tel:${PHONE}">${t.call} ${PHONE_LABEL}</a></p><p class="small">${code}`,
     );
   }
   return done();

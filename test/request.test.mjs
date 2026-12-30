@@ -44,6 +44,7 @@ test("a good request is emailed and the visitor sees the sent page", async () =>
   assert.equal(res.status, 303);
   assert.equal(res.headers.get("location"), "/contact/sent/");
   assert.equal(sent.length, 1);
+  assert.ok(sent[0].headers["user-agent"], "Resend refuses requests without one");
   assert.deepEqual(sent[0].body.to, ["owner@example.com"]);
   assert.match(sent[0].body.text, /https:\/\/wa\.me\/251966923563/);
   assert.match(sent[0].body.text, /ERP or other ready-made system/);
@@ -91,4 +92,12 @@ test("bots and other sites do not reach the inbox", async () => {
   assert.equal((await post({ ...good, website: "spam" })).status, 303);
   assert.equal((await post(good, { headers: { origin: "https://evil.example" } })).status, 403);
   assert.equal(sent.length, 0);
+});
+
+test("the failure page says what to fix, without giving away the secret", async () => {
+  const code = async (environment) => (await (await post(good, { environment })).text()).match(/class="small">([^<]*)</)[1];
+  assert.equal(await code({ REQUEST_TO: "owner@example.com" }), "no-key");
+  assert.equal(await code({ RESEND_API_KEY: "test-key" }), "no-recipient");
+  globalThis.fetch = async () => new Response("{}", { status: 403 });
+  assert.equal(await code(env), "mail-403");
 });
