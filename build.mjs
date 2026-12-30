@@ -20,8 +20,9 @@ writeFileSync(join(dist, "site.js"), `${normalisePhone}\n${readFileSync(join(roo
 const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
   `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
-/** Runs before the page is drawn: the visitor's saved choices, then movement if they allow it and are not on a slow or metered line. */
-const start = (moves) => `(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");${moves ? `else if(!(c?.saveData||/2g/.test(c?.effectiveType))){on("${moves}");${moves === "moves" ? 'import(d.dataset.motion).catch(()=>d.classList.remove("moves"))' : ""}}` : ""}})(document.documentElement)`;
+/** Runs before the page is drawn: the visitor's saved choices, then movement if they allow it and are not saving data.
+ * Chrome often calls a working Ethiopian line "2g", so only "slow-2g" counts as slow. */
+const start = (moves) => `(d=>{let v={},c=navigator.connection;try{v=JSON.parse(localStorage.view)||v}catch{}const on=(k)=>d.classList.add(k);on("js");if(v.size==1||v.size==2)on("size-"+v.size);if(v.contrast)on("contrast");if(v.spacing)on("spacing");if(v.still||matchMedia("(prefers-reduced-motion: reduce)").matches)on("still");${moves ? `else if(!(c?.saveData||c?.effectiveType=="slow-2g")){on("${moves}");${moves === "moves" ? 'import(d.dataset.motion).catch(()=>d.classList.remove("moves"))' : ""}}` : ""}})(document.documentElement)`;
 const viewPanel = (lang) => {
   const v = T[lang].view;
   return `<button class="view-open" type="button" popovertarget="view" aria-label="${v.open}" title="${v.open}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle class="dot" cx="12" cy="6.7" r="1.7"/><path d="M6.5 9.8c3.6 1.2 7.4 1.2 11 0M12 10.7v3.6M12 14.3l-2.6 4.4M12 14.3l2.6 4.4"/></svg></button>
