@@ -15,7 +15,6 @@ export const WORK = [
     slug: "suqrx-pharmacy-stock-app",
     category: "health",
     line: { en: "Know what expires before it does.", am: "ጊዜው ከማለፉ በፊት ይወቁ።" },
-    before: { en: "A paper stock ledger, and medicine that expired before anyone noticed.", am: "የወረቀት የክምችት መዝገብ፣ እና ማንም ሳያስተውል ጊዜው ያለፈበት መድኃኒት።" },
     status: { en: "Our own product, in testing before release.", am: "የራሳችን ምርት፤ ከመውጣቱ በፊት በሙከራ ላይ ነው።" },
     name: "SuqRx",
     kind: { en: "Pharmacy stock and sales app", am: "የመድኃኒት ቤት ክምችትና ሽያጭ መተግበሪያ" },
@@ -41,7 +40,6 @@ export const WORK = [
     slug: "clinic-patient-card-system",
     category: "health",
     line: { en: "Lost the card? Search the name.", am: "ካርዱ ጠፋ? በስም ይፈልጉ።" },
-    before: { en: "Searching the shelves by hand when a patient lost their card.", am: "ታካሚው ካርዱን ሲጥል ፋይሉን በእጅ ከመደርደሪያ መፈለግ።" },
     name: "Clinic card system",
     kind: { en: "Patient records for a clinic", am: "ለክሊኒክ የታካሚ ካርድ ሲስተም" },
     summary: {
@@ -66,7 +64,6 @@ export const WORK = [
     slug: "servepoint-bar-restaurant-pos",
     category: "hospitality",
     line: { en: "Every order, down to the last birr.", am: "እያንዳንዱ ትዕዛዝ፣ እስከ መጨረሻዋ ብር።" },
-    before: { en: "Handwritten slips, and a cash count at the end of the night.", am: "በእጅ የተጻፉ ወረቀቶች፣ እና በሌሊቱ መጨረሻ የገንዘብ ቆጠራ።" },
     name: "ServePoint",
     kind: { en: "Point of sale for bars and clubs", am: "ለባር እና ክለብ የሽያጭ ሲስተም" },
     summary: {

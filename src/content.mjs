@@ -10,16 +10,6 @@ export const T = {
     footer: "Custom software, ready-made business systems and IT support for companies in Ethiopia.",
     seeWork: "See all our work",
     front: "Software made for your business.",
-    shown: "ServePoint for bars, SuqRx for pharmacies.",
-    before: "Before",
-    now: "Now",
-    // The samples on the home page. Names, prices and dates are made up.
-    samples: {
-      lead: "Try a small sample of each. The names, prices and dates are made up.",
-      till: { add: "Tap to add to the bill", table: "Table 4", total: "Total", pay: "Paid in cash", drawer: "Cash the drawer should hold", unit: "birr", items: [["Macchiato", 60, 1], ["Water", 30, 1], ["Beer", 90, 0], ["Tibs", 420, 0]] },
-      shelf: { move: "Move the date forward", today: "Today", one: "In 1 month", many: "In # months", states: ["In date", "Expiring soon", "Expired"], items: [["Amoxicillin 500 mg", 2], ["Paracetamol 500 mg", 5], ["ORS sachets", 9], ["Metformin 500 mg", 14]] },
-      finder: { label: "Patient name or card number", hint: "Try Selam", none: "No card matches that.", items: [[1204, "Hana Tesfaye Bekele"], [1241, "Dawit Girma Alemu"], [1278, "Selam Haile Kebede"], [1315, "Yonas Abraha Tadesse"]] },
-    },
     // The film on the work page, scene by scene
     film: [
       ["In a pharmacy, it's SuqRx.", "Stock and sales on one phone."],
@@ -35,12 +25,11 @@ export const T = {
     home: {
       title: "Software company in Ethiopia: custom software and ERP",
       desc: "Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563.",
-      h1: "Custom software",
-      lead: "Designed in Ethiopia, around the way you work.",
-      erp: ["ERP", "Accounts, stock and payroll. Set up properly."],
-      cloudLine: "We keep your systems running.",
+      // The orders are made up
+      slips: { from: "Handwritten slips.", note: "Sample orders.", total: "Total", unit: "birr", rows: [["Table 2, Abel", 820], ["Table 7, Kaleb", 1500], ["Table 4, Marta", 685], ["Counter, Abel", 200], ["Table 2, Abel", 420], ["Table 7, Kaleb", 630], ["Counter, Abel", 120]] },
+      builtH: "Five systems we built",
       workH: "Things we have built",
-      stepsH: "How a project goes",
+      stepsH: "From paper to working system",
       steps: [
         ["We watch the work", "We sit with the people doing the job and follow the paper from start to finish."],
         ["You get a written plan and price", "It says what will be built, what will not, and what each part costs."],
@@ -200,15 +189,6 @@ export const T = {
     footer: "በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር፣ ዝግጁ የንግድ ሲስተሞች እና የአይቲ ድጋፍ።",
     seeWork: "ሁሉንም ሥራዎቻችንን ይመልከቱ",
     front: "ለድርጅትዎ የሚሠራ ሶፍትዌር።",
-    shown: "ServePoint ለባር፣ SuqRx ለመድኃኒት ቤት።",
-    before: "ቀድሞ",
-    now: "አሁን",
-    samples: {
-      lead: "ከእያንዳንዱ ትንሽ ናሙና ይሞክሩ። ስሞቹ፣ ዋጋዎቹና ቀኖቹ ለናሙና የተፈጠሩ ናቸው።",
-      till: { add: "ወደ ሂሳቡ ለመጨመር ይንኩ", table: "ጠረጴዛ 4", total: "ጠቅላላ", pay: "በጥሬ ገንዘብ ተከፍሏል", drawer: "በመሳቢያው ውስጥ መኖር ያለበት ገንዘብ", unit: "ብር", items: [["ማኪያቶ", 60, 1], ["ውሃ", 30, 1], ["ቢራ", 90, 0], ["ጥብስ", 420, 0]] },
-      shelf: { move: "ቀኑን ወደፊት ያንቀሳቅሱ", today: "ዛሬ", one: "ከ1 ወር በኋላ", many: "ከ# ወር በኋላ", states: ["ጊዜው አላለፈም", "በቅርቡ ያበቃል", "ጊዜው አልፏል"], items: [["Amoxicillin 500 mg", 2], ["Paracetamol 500 mg", 5], ["ORS", 9], ["Metformin 500 mg", 14]] },
-      finder: { label: "የታካሚ ስም ወይም የካርድ ቁጥር", hint: "ለምሳሌ ሰላም", none: "የሚዛመድ ካርድ የለም።", items: [[1204, "ሐና ተስፋዬ በቀለ"], [1241, "ዳዊት ግርማ ዓለሙ"], [1278, "ሰላም ኃይሌ ከበደ"], [1315, "ዮናስ አብርሃ ታደሰ"]] },
-    },
     film: [
       ["በመድኃኒት ቤት፣ SuqRx።", "ክምችት እና ሽያጭ በአንድ ስልክ።"],
       ["ጊዜው ከማለፉ በፊት ይወቁ።", "እያንዳንዱ ባች። እያንዳንዱ ቀን።"],
@@ -223,10 +203,8 @@ export const T = {
     home: {
       title: "የሶፍትዌር ድርጅት በኢትዮጵያ፦ ሶፍትዌር ሥራ እና ERP",
       desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፤ ERP፣ የሂሳብ እና የሰው ኃይል ሲስተሞችን ይተክላል። ይደውሉ ወይም በWhatsApp ይጻፉ፦ +251 966 923 563",
-      h1: "ለድርጅትዎ የሚሠራ ሶፍትዌር",
-      lead: "በኢትዮጵያ፣ በእርስዎ አሠራር ልክ የተነደፈ።",
-      erp: ["ERP", "ሂሳብ፣ ክምችት እና ደመወዝ። በትክክል የተተከለ።"],
-      cloudLine: "ሲስተሞችዎ እንዳይቋረጡ እንከታተላለን።",
+      slips: { from: "በእጅ የተጻፉ ወረቀቶች።", note: "ትዕዛዞቹ ለናሙና የተፈጠሩ ናቸው።", total: "ጠቅላላ", unit: "ብር", rows: [["ጠረጴዛ 2፣ አቤል", 820], ["ጠረጴዛ 7፣ ካሌብ", 1500], ["ጠረጴዛ 4፣ ማርታ", 685], ["ካውንተር፣ አቤል", 200], ["ጠረጴዛ 2፣ አቤል", 420], ["ጠረጴዛ 7፣ ካሌብ", 630], ["ካውንተር፣ አቤል", 120]] },
+      builtH: "የሠራናቸው አምስት ሲስተሞች",
       workH: "የሠራናቸው ሲስተሞች",
       stepsH: "ሥራው እንዴት ይሄዳል",
       steps: [

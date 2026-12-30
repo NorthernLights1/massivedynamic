@@ -20,6 +20,8 @@ writeFileSync(join(dist, "site.js"), `${normalisePhone}\n${readFileSync(join(roo
 const fresh = (html) => html.replace(/(\/(?:style\.css|site\.js|og\.png|img\/[\w-]+\.webp|film\/[\w-]+\.(?:js|webp)))"/g, (_, file) =>
   `${file}?v=${createHash("sha256").update(readFileSync(join(dist, file))).digest("hex").slice(0, 8)}"`);
 const base = (lang) => (lang === "am" ? "/am" : "");
+/** Runs before the page is drawn. Movement is only for visitors who allow it and are not on a slow or metered line. */
+const start = (film, home) => `document.documentElement.classList.add("js")${film || home ? `;if(!(matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))){document.documentElement.classList.add("${film ? "film" : "moves"}")${home ? ';import("/film/motion.js").catch(()=>document.documentElement.classList.remove("moves"))' : ""}}` : ""}`;
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const pages = [];
 
@@ -40,7 +42,7 @@ const business = {
 };
 
 /** path is language-neutral ("/work/"); both=false means the page exists in English only. */
-function page(lang, path, { title, desc, body, ld = [], both = true, index = true, film = false }) {
+function page(lang, path, { title, desc, body, ld = [], both = true, index = true, film = false, home = false }) {
   const t = T[lang];
   const b = base(lang);
   const url = `${SITE}${b}${path}`;
@@ -68,19 +70,19 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:locale" content="${lang === "am" ? "am_ET" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b132b">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/${lang === "am" ? "ethiopic" : "inter"}.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js"${film ? ', ...(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType) ? [] : ["film"])' : ""})</script>
+<script>${start(film, home)}</script>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer onerror="document.documentElement.classList.remove('js', 'film')"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
-<body>
+<body${home ? ' class="home"' : ""}>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${b}/"><img src="/img/logo-light.webp" width="658" height="168" alt="Massive Dynamic"></a>
+<a class="brand" href="${b}/"><img src="/img/logo.webp" width="658" height="168" alt="Massive Dynamic"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.nav.menu}"><i></i><i></i></button>
 <nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a><a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a></nav>
 <a class="btn mini" href="${WHATSAPP}">${t.whatsapp}</a>
@@ -154,29 +156,6 @@ ${T[lang].film.map(([title, text], i) => {
 }).join("\n")}
 </div></div>`;
 
-/** Small working samples of three products. public/site.js makes them respond. */
-const samples = {
-  servepoint: ({ add, table, total, pay, drawer, unit, items }) => `<div class="sample till">
-<div class="keys" role="group" aria-label="${add}"><p>${add}</p>${items.map(([name, price]) => `<button type="button">${name}<span>${price} ${unit}</span></button>`).join("")}</div>
-<div class="bill"><p><strong>${table}</strong></p><ul>${items.map(([name, price, n]) => `<li data-price="${price}"${n ? "" : " hidden"}><span><b>${n}</b> × ${name}</span><span class="sum">${price * n}</span></li>`).join("")}</ul>
-<p class="total"><span>${total}</span><output><b>${items.reduce((sum, [, price, n]) => sum + price * n, 0)}</b> ${unit}</output></p><button type="button" class="btn">${pay}</button>
-<p class="drawer"><span>${drawer}</span><output><b>0</b> ${unit}</output></p></div></div>`,
-  suqrx: ({ move, today, one, many, states, items }) => `<div class="sample shelf" data-words="${esc(JSON.stringify([today, one, many, ...states]))}">
-<label for="months">${move}</label><output for="months">${today}</output><input id="months" type="range" min="0" max="12" value="0" aria-valuetext="${today}">
-<ul>${items.map(([name, left]) => `<li data-left="${left}" data-state="${left > 3 ? 0 : 1}" style="--left:${left / 14}"><span>${name}</span><b>${states[left > 3 ? 0 : 1]}</b><i></i></li>`).join("")}</ul></div>`,
-  clinic: ({ label, hint, none, items }) => `<div class="sample finder"><label for="patient">${label}</label><input id="patient" type="search" autocomplete="off" spellcheck="false" placeholder="${hint}">
-<ul>${items.map(([card, name]) => `<li><b>${card}</b> ${name}</li>`).join("")}</ul><p role="status" data-none="${none}"></p></div>`,
-};
-
-/** One project on the home page: how it was done before, how it is now, and a sample to try. */
-const change = (lang, slug, key) => {
-  const t = T[lang], w = work(slug);
-  return `<article class="change ${key}-band"><div class="wrap"><div><h3>${esc(w.name)}</h3>
-<dl><dt>${t.before}</dt><dd>${esc(w.before[lang])}</dd><dt>${t.now}</dt><dd class="now">${esc(w.line[lang])}</dd></dl>
-${w.status ? `<p class="small">${esc(w.status[lang])}</p>` : ""}<a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</div>
-${samples[slug](t.samples[key])}</div></article>`;
-};
-
 const icons = [
   "M5 20V10M12 20V4M19 20v-7",
   "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",
@@ -208,23 +187,24 @@ for (const lang of ["en", "am"]) {
   const t = T[lang];
   const b = base(lang);
   const h = t.home;
+  const ordered = h.slips.rows.reduce((sum, [, n]) => sum + n, 0);
 
   page(lang, "/", {
     ...h,
     ld: [business],
-    body: `<section class="front"><div class="wrap"><div class="say"><h1>${t.front}</h1><p class="twin" lang="${lang === "en" ? "am" : "en"}">${T[lang === "en" ? "am" : "en"].front}</p><p class="lead">${t.footer}</p>
-<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></div>
-<figure><div class="art">${device(work("servepoint").image, true)}${device(work("suqrx").image, true)}</div><figcaption>${t.shown}</figcaption></figure></div></section>
-<section class="wrap offer" id="services"><h2>${t.servicesH}</h2><ul>${[
-  ["custom-software-development-ethiopia", h.h1, h.lead],
-  ["erp-implementation-ethiopia", t.services["erp-implementation-ethiopia"].name, h.erp[1]],
-  ["cloud-it-support-ethiopia", t.services["cloud-it-support-ethiopia"].name, h.cloudLine],
-].map(([slug, name, line]) => `<li><a href="${b}/services/${slug}/"><strong>${name}</strong><span>${line}</span></a></li>`).join("")}</ul></section>
-<section class="changes" data-motion="/film/motion.js"><div class="wrap"><h2>${h.workH}</h2><p class="lead">${t.samples.lead}</p></div>
-${[["servepoint", "till"], ["suqrx", "shelf"], ["clinic", "finder"]].map(([slug, key]) => change(lang, slug, key)).join("\n")}
-<p class="wrap"><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></section>
-<section class="steps"><div class="wrap"><h2>${h.stepsH}</h2><ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></div></section>
-${talk(lang)}`,
+    home: true,
+    body: `<section class="opening"><div class="say"><h1>${t.front}</h1><p class="twin" lang="${lang === "en" ? "am" : "en"}">${T[lang === "en" ? "am" : "en"].front}</p><p class="lead">${t.footer}</p>
+<p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a></p></div>
+<div class="stack"><div class="tilt">${["servepoint", "clinic", "suqrx"].map((slug) => shot(work(slug).image, true)).join("")}</div></div></section>
+<section class="slips"><div><div class="swap"><p aria-hidden="true">${h.slips.from}</p><h2>${esc(work("servepoint").line[lang])}</h2></div><p class="lead">${esc(work("servepoint").summary[lang])} ${h.slips.note}</p></div>
+<div><ul>${h.slips.rows.map(([who, n]) => `<li class="slip"><span class="by-hand" aria-hidden="true"><span>${who}</span><span>${n}</span></span><span class="typed"><span>${who}</span><span>${n.toLocaleString("en")}</span></span></li>`).join("")}</ul>
+<p class="total">${h.slips.total} <b><span data-sum="${ordered}">${ordered.toLocaleString("en")}</span> ${h.slips.unit}</b></p></div></section>
+<section class="do" id="services" aria-label="${t.servicesH}">${Object.entries(t.services).map(([slug, s], i) => `<details name="service"${i ? "" : " open"}><summary><h2>${s.name}</h2></summary><div><p>${s.lead}</p><p><a href="${b}/services/${slug}/" aria-label="${t.learn}: ${esc(s.name)}">${t.learn}</a></p></div></details>`).join("")}</section>
+<section class="reel" tabindex="0" aria-label="${h.builtH}"><div class="strip"><div class="title"><h2>${h.builtH}</h2><p><a href="${b}/work/">${t.seeWork}</a></p></div>
+${["servepoint", "suqrx", "clinic", "real-time-bingo", "pharmacy-wholesale"].map(work).map((w) => `<article><div><h3>${esc(w.name)}</h3><p>${esc(w.summary[lang])}${w.status ? ` ${esc(w.status[lang])}` : ""}</p><p><a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</p></div>${w.image ? shot(w.image) : ""}</article>`).join("\n")}</div></section>
+<section class="route"><h2>${h.stepsH}</h2><svg viewBox="0 0 1200 170" aria-hidden="true"><path d="M20 120C120 10 220 10 320 90S520 170 620 90 820 0 920 70 1080 140 1180 40"/><circle cx="20" cy="120" r="15"/><circle cx="320" cy="90" r="15"/><circle cx="620" cy="90" r="15"/><circle cx="920" cy="70" r="15"/></svg>
+<ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></section>
+<section class="closing"><h2>${t.contact.h1}</h2><p><a class="number" href="tel:${PHONE}">${PHONE_LABEL}</a></p><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p></section>`,
   });
 
   for (const [slug, s] of Object.entries(t.services)) {
