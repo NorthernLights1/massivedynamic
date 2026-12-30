@@ -8,8 +8,10 @@ export const T = {
     call: "Call",
     whatsapp: "WhatsApp",
     whatsappLong: "Message us on WhatsApp",
+    telegram: "Telegram",
+    email: "Email",
     quote: "Request a quote",
-    footer: "Custom software, ready-made business systems and IT support for companies in Ethiopia.",
+    footer: "We build software, connect the systems you already have, and add AI to them. For companies in Ethiopia.",
     seeWork: "See all our work",
     front: "Software made for your business.",
     // The film on the work page, scene by scene
@@ -25,8 +27,8 @@ export const T = {
     readCase: "Read the case study",
     englishOnly: "",
     home: {
-      title: "Software company in Ethiopia: custom software and ERP",
-      desc: "Massive Dynamic builds custom software and sets up ERP, accounting and HR systems for companies in Ethiopia. Call or WhatsApp +251 966 923 563.",
+      title: "Software company in Ethiopia: integration, ERP and AI",
+      desc: "Massive Dynamic builds software, sets up ERP, connects the systems you already have and adds AI to them, for companies in Ethiopia.",
       // The orders are made up
       slips: { from: "Handwritten slips.", note: "Sample orders.", total: "Total", unit: "birr", rows: [["Table 2, Abel", 820], ["Table 7, Kaleb", 1500], ["Table 4, Marta", 685], ["Counter, Abel", 200], ["Table 2, Abel", 420], ["Table 7, Kaleb", 630], ["Counter, Abel", 120]] },
       builtH: "Five systems we built",
@@ -75,6 +77,70 @@ export const T = {
           ["How much does custom software cost in Ethiopia?", "It depends on how many processes it covers. After a first conversation we give you a written plan with a price for each part, so you can start small."],
           ["Do we need internet?", "No. We can build systems that run on one computer or your office network, and send data later when a connection is available."],
           ["Who owns the software?", "Ownership is agreed in writing before work starts, along with who holds the source code."],
+        ],
+      },
+      "system-integration-ethiopia": {
+        name: "System integration",
+        title: "System integration in Ethiopia",
+        desc: "System integration in Ethiopia: we connect the sales, accounting, payment and office systems you already use, so nobody types the same thing twice.",
+        h1: "System integration in Ethiopia",
+        lead: "Keep the systems you have. We connect them, so nobody types the same thing twice.",
+        sections: [
+          ["When you need this", [
+            "Staff copy figures from one system into another.",
+            "Two reports give two different answers.",
+            "A system works well, but nothing else can read its data.",
+          ]],
+          ["What we connect", [
+            "Sales and stock with accounting",
+            "Websites and apps with Ethiopian payment providers",
+            "Attendance with payroll",
+            "Branches with the head office",
+            "Old systems and Excel files with new ones",
+          ]],
+          ["How we do it safely", [
+            "We test on a copy before we touch the live system.",
+            "Every transfer is logged, so a missing record can be found.",
+            "If the connection drops, records wait and are sent later.",
+          ]],
+        ],
+        related: ["real-time-bingo-platform"],
+        faqH: "Common questions",
+        faq: [
+          ["Do we have to replace our current systems?", "Usually not. We first check how each system can share its data. If one cannot, we tell you before any work starts."],
+          ["What if another company made the system?", "We can still connect it if it has a way to share data, or if its maker gives access. We can talk to them for you."],
+        ],
+      },
+      "ai-integration-ethiopia": {
+        name: "AI integration",
+        title: "AI integration for companies in Ethiopia",
+        desc: "AI integration in Ethiopia: we add AI to the software you already use, to answer from your documents, read paperwork and draft reports, with staff in control.",
+        h1: "AI integration for companies in Ethiopia",
+        lead: "We add AI to the platform you already use, for the jobs where it saves real time.",
+        sections: [
+          ["What it can do for you", [
+            "Answer staff questions from your own documents, and show the source",
+            "Read invoices, forms and letters into your system",
+            "Draft reports, manuals and replies for someone to check",
+            "Answer common customer questions on your website or in a chat",
+          ]],
+          ["How we add it", [
+            "Inside the system your staff already open every day.",
+            "One job first, tested on your own documents.",
+            "A person approves anything that matters, such as payments.",
+          ]],
+          ["What we agree first", [
+            "Which data the AI may see, and where that data goes.",
+            "What it costs to run each month.",
+            "How well it must do before you rely on it.",
+          ]],
+        ],
+        related: ["Handbook generator"],
+        faqH: "Common questions",
+        faq: [
+          ["Will our data leave the company?", "That depends on the AI service. Some run online, and some can run on your own server. We tell you what is sent and where before you decide."],
+          ["Does it work in Amharic?", "Often, but quality varies by task. We test it on your own Amharic documents first and show you the results."],
+          ["Can AI make mistakes?", "Yes. That is why it shows its sources where it can, and why a person checks what matters."],
         ],
       },
       "erp-implementation-ethiopia": {
@@ -165,7 +231,7 @@ export const T = {
     caseLabels: { problem: "The problem", built: "What we built", back: "All our work", cta: "Need something like this?" },
     contact: {
       title: "Contact Massive Dynamic, Ethiopia",
-      desc: "Call or WhatsApp Massive Dynamic on +251 966 923 563, or send a request for custom software, ERP or IT support in Ethiopia.",
+      desc: "Call or WhatsApp Massive Dynamic on +251 966 923 563, or send a request for software, integration, AI or IT support.",
       h1: "Talk to us",
       lead: "WhatsApp is the quickest way to start. Or fill in the form and we will call you.",
     },
@@ -202,8 +268,10 @@ export const T = {
     call: "ይደውሉ",
     whatsapp: "WhatsApp",
     whatsappLong: "በWhatsApp ይጻፉልን",
+    telegram: "Telegram",
+    email: "ኢሜይል",
     quote: "ዋጋ ይጠይቁ",
-    footer: "በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር፣ ዝግጁ የንግድ ሲስተሞች እና የአይቲ ድጋፍ።",
+    footer: "በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር እንሠራለን፣ ያሏቸውን ሲስተሞች እናገናኛለን፣ AI እናስገባለን።",
     seeWork: "ሁሉንም ሥራዎቻችንን ይመልከቱ",
     front: "ለድርጅትዎ የሚሠራ ሶፍትዌር።",
     film: [
@@ -218,8 +286,8 @@ export const T = {
     readCase: "ዝርዝሩን ያንብቡ",
     englishOnly: "(በእንግሊዝኛ)",
     home: {
-      title: "የሶፍትዌር ድርጅት በኢትዮጵያ፦ ሶፍትዌር ሥራ እና ERP",
-      desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፤ ERP፣ የሂሳብ እና የሰው ኃይል ሲስተሞችን ይተክላል። ይደውሉ ወይም በWhatsApp ይጻፉ፦ +251 966 923 563",
+      title: "የሶፍትዌር ድርጅት በኢትዮጵያ፦ ሶፍትዌር፣ ERP እና AI",
+      desc: "ማሲቭ ዳይናሚክ በኢትዮጵያ ላሉ ድርጅቶች ሶፍትዌር ይሠራል፣ ERP ይተክላል፣ ያሉትን ሲስተሞች ያገናኛል፣ AI ያስገባል።",
       slips: { from: "በእጅ የተጻፉ ወረቀቶች።", note: "ትዕዛዞቹ ለናሙና የተፈጠሩ ናቸው።", total: "ጠቅላላ", unit: "ብር", rows: [["ጠረጴዛ 2፣ አቤል", 820], ["ጠረጴዛ 7፣ ካሌብ", 1500], ["ጠረጴዛ 4፣ ማርታ", 685], ["ካውንተር፣ አቤል", 200], ["ጠረጴዛ 2፣ አቤል", 420], ["ጠረጴዛ 7፣ ካሌብ", 630], ["ካውንተር፣ አቤል", 120]] },
       builtH: "የሠራናቸው አምስት ሲስተሞች",
       sheet: { rows: [["ጥሬ ገንዘብ", 12400], ["ዱቤ", 8650], ["አደራ", 21300]], note: "አሃዞቹ ለናሙና የተፈጠሩ ናቸው።" },
@@ -266,6 +334,70 @@ export const T = {
           ["ሶፍትዌር ማሠራት ስንት ያስከፍላል?", "በሚሸፍነው የሥራ ብዛት ይወሰናል። ከመጀመሪያ ውይይት በኋላ ለእያንዳንዱ ክፍል ዋጋ ያለው የጽሑፍ ዕቅድ እንሰጣለን፤ ስለዚህ በትንሹ መጀመር ይችላሉ።"],
           ["ኢንተርኔት ያስፈልጋል?", "አያስፈልግም። በአንድ ኮምፒውተር ወይም በቢሮ ኔትወርክ የሚሠሩ ሲስተሞችን መሥራት እንችላለን።"],
           ["የሶፍትዌሩ ባለቤት ማን ነው?", "ባለቤትነቱ እና ሶርስ ኮዱን ማን እንደሚይዝ ሥራው ከመጀመሩ በፊት በጽሑፍ እንስማማለን።"],
+        ],
+      },
+      "system-integration-ethiopia": {
+        name: "ሲስተሞችን ማገናኘት",
+        title: "ሲስተሞችን የማገናኘት ሥራ በኢትዮጵያ",
+        desc: "ያሉዎትን የሽያጭ፣ የሂሳብ፣ የክፍያ እና የቢሮ ሲስተሞች እርስ በርስ እናገናኛለን፤ አንድ መረጃ ሁለት ጊዜ መጻፍ አያስፈልግም።",
+        h1: "ሲስተሞችን የማገናኘት ሥራ በኢትዮጵያ",
+        lead: "ያሉዎትን ሲስተሞች ያቆዩ። እኛ እናገናኛቸዋለን፤ አንድ መረጃ ሁለት ጊዜ መጻፍ አያስፈልግም።",
+        sections: [
+          ["ይህ መቼ ያስፈልጋል", [
+            "ሠራተኞች ከአንዱ ሲስተም ወደ ሌላው ቁጥሮችን ሲገለብጡ።",
+            "ሁለት ሪፖርቶች የተለያየ መልስ ሲሰጡ።",
+            "ሲስተሙ በደንብ እየሠራ ሌሎች መረጃውን ማግኘት ሳይችሉ ሲቀር።",
+          ]],
+          ["የምናገናኛቸው", [
+            "ሽያጭ እና ክምችትን ከሂሳብ ጋር",
+            "ድረ-ገጽ እና መተግበሪያን ከኢትዮጵያ የክፍያ አገልግሎቶች ጋር",
+            "የሥራ ሰዓትን ከደመወዝ ጋር",
+            "ቅርንጫፎችን ከዋናው ቢሮ ጋር",
+            "የድሮ ሲስተሞችን እና የExcel ፋይሎችን ከአዲሶቹ ጋር",
+          ]],
+          ["በጥንቃቄ የምንሠራው", [
+            "ዋናውን ሲስተም ከመንካታችን በፊት በቅጂው ላይ እንሞክራለን።",
+            "እያንዳንዱ ዝውውር ስለሚመዘገብ የጎደለ መረጃ ማግኘት ይቻላል።",
+            "ግንኙነት ሲቋረጥ መረጃው ይጠብቃል፤ በኋላ ይላካል።",
+          ]],
+        ],
+        related: ["real-time-bingo-platform"],
+        faqH: "የተለመዱ ጥያቄዎች",
+        faq: [
+          ["አሁን ያሉንን ሲስተሞች መቀየር አለብን?", "አብዛኛውን ጊዜ አያስፈልግም። በመጀመሪያ እያንዳንዱ ሲስተም መረጃውን እንዴት ማጋራት እንደሚችል እናያለን። የማይችል ካለ ሥራው ከመጀመሩ በፊት እንነግርዎታለን።"],
+          ["ሲስተሙን የሠራው ሌላ ድርጅት ቢሆንስ?", "መረጃ የሚያጋራበት መንገድ ካለው ወይም የሠራው ድርጅት ፈቃድ ከሰጠ ማገናኘት እንችላለን። እርስዎን ወክለን ልናነጋግራቸው እንችላለን።"],
+        ],
+      },
+      "ai-integration-ethiopia": {
+        name: "AI ወደ ሲስተምዎ ማስገባት",
+        title: "AI ለድርጅቶች በኢትዮጵያ",
+        desc: "አሁን በሚጠቀሙበት ሲስተም ውስጥ AI እናስገባለን፦ ከሰነዶችዎ መልስ እንዲሰጥ፣ ወረቀቶችን እንዲያነብ እና ሪፖርት እንዲያረቅ።",
+        h1: "AI ለድርጅቶች በኢትዮጵያ",
+        lead: "አሁን በሚጠቀሙበት ሲስተም ውስጥ AI እናስገባለን፤ በእርግጥ ጊዜ በሚቆጥብበት ሥራ ላይ።",
+        sections: [
+          ["ምን ሊሠራልዎት ይችላል", [
+            "ለሠራተኞች ጥያቄ ከራስዎ ሰነዶች ምንጭ ጠቅሶ መልስ መስጠት",
+            "ደረሰኞችን፣ ቅጾችን እና ደብዳቤዎችን አንብቦ ወደ ሲስተምዎ ማስገባት",
+            "ሪፖርቶችን፣ መመሪያዎችን እና መልሶችን ማርቀቅ፤ ሰው ያረጋግጣቸዋል",
+            "በድረ-ገጽ ወይም በቻት ለተለመዱ የደንበኛ ጥያቄዎች መልስ መስጠት",
+          ]],
+          ["እንዴት እናስገባዋለን", [
+            "ሠራተኞችዎ በየቀኑ በሚከፍቱት ሲስተም ውስጥ።",
+            "በመጀመሪያ አንድ ሥራ ብቻ፣ በራስዎ ሰነዶች ተሞክሮ።",
+            "እንደ ክፍያ ያሉ ወሳኝ ነገሮችን ሰው ያጸድቃል።",
+          ]],
+          ["አስቀድመን የምንስማማው", [
+            "AI የትኛውን መረጃ ማየት እንደሚችል እና መረጃው ወዴት እንደሚሄድ።",
+            "በየወሩ ምን ያህል እንደሚያስወጣ።",
+            "ከመተማመንዎ በፊት ምን ያህል በደንብ መሥራት እንዳለበት።",
+          ]],
+        ],
+        related: ["Handbook generator"],
+        faqH: "የተለመዱ ጥያቄዎች",
+        faq: [
+          ["መረጃችን ከድርጅቱ ይወጣል?", "በAI አገልግሎቱ ይወሰናል። አንዳንዶቹ በኢንተርኔት ይሠራሉ፤ አንዳንዶቹ በራስዎ ሰርቨር ላይ ሊሠሩ ይችላሉ። ከመወሰንዎ በፊት ምን እንደሚላክ እና ወዴት እንደሚላክ እንነግርዎታለን።"],
+          ["በአማርኛ ይሠራል?", "ብዙ ጊዜ አዎ፤ ነገር ግን ጥራቱ እንደ ሥራው ይለያያል። በመጀመሪያ በራስዎ የአማርኛ ሰነዶች ሞክረን ውጤቱን እናሳይዎታለን።"],
+          ["AI ሊሳሳት ይችላል?", "አዎ። ስለዚህ በሚቻልበት ጊዜ ምንጩን ያሳያል፤ ወሳኝ የሆነውን ደግሞ ሰው ያረጋግጣል።"],
         ],
       },
       "erp-implementation-ethiopia": {

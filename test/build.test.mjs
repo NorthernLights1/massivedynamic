@@ -74,9 +74,10 @@ test("structured data parses and carries the right phone number", () => {
   for (const b of business) assert.equal(b.telephone, "+251966923563");
 });
 
-test("every page offers a call and WhatsApp", () => {
+test("every page offers a call, WhatsApp, Telegram and email", () => {
   for (const { file, html } of pages) {
     assert.ok(html.includes('href="tel:+251966923563"') && html.includes("https://wa.me/251966923563"), file);
+    assert.ok(html.includes("https://t.me/+251966923563") && html.includes("mailto:temesgen.gebrekidan@massivedynamic.dev"), file);
   }
 });
 

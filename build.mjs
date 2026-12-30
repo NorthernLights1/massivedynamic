@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { normalisePhone } from "./functions/api/request.js";
 import { T } from "./src/content.mjs";
 import { CATEGORIES, SMALLER, WORK } from "./src/work.mjs";
-import { BUDGETS, PHONE, PHONE_LABEL, SERVICES, SITE, WHATSAPP, esc } from "./src/site.mjs";
+import { BUDGETS, EMAIL, PHONE, PHONE_LABEL, SERVICES, SITE, TELEGRAM, WHATSAPP, esc } from "./src/site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -44,6 +44,7 @@ const business = {
   image: `${SITE}/og.png`,
   logo: `${SITE}/icon.png`,
   telephone: PHONE,
+  email: EMAIL,
   address: { "@type": "PostalAddress", addressCountry: "ET" },
   areaServed: { "@type": "Country", name: "Ethiopia" },
   knowsLanguage: ["en", "am"],
@@ -93,7 +94,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <header class="top"><div class="wrap">
 <a class="brand" href="${b}/"><img src="/img/logo.webp" width="658" height="168" alt="Massive Dynamic"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.nav.menu}"><i></i><i></i></button>
-<nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a><a class="tel" href="tel:${PHONE}">${PHONE_LABEL}</a></nav>
+<nav id="nav" aria-label="${t.nav.menu}">${nav}<a href="${switchTo}" hreflang="${other}" lang="${other}">${other === "am" ? "አማርኛ" : "English"}</a><a href="tel:${PHONE}" title="${PHONE_LABEL}">${t.call}</a></nav>
 <a class="btn mini" href="${WHATSAPP}">${t.whatsapp}</a>
 ${viewPanel(lang)}
 </div></header>
@@ -103,7 +104,7 @@ ${body}
 <footer><div class="wrap">
 <div><strong>Massive Dynamic</strong><p>${t.footer}</p></div>
 <ul>${Object.entries(t.services).map(([slug, s]) => `<li><a href="${b}/services/${slug}/">${s.name}</a></li>`).join("")}</ul>
-<ul><li><a href="tel:${PHONE}">${PHONE_LABEL}</a></li><li><a href="${WHATSAPP}">WhatsApp</a></li><li><a href="${b}/contact/">${t.quote}</a></li><li><a href="${b}/accessibility/">${t.view.h}</a></li></ul>
+<ul><li><a href="tel:${PHONE}">${PHONE_LABEL}</a></li><li><a href="${WHATSAPP}">${t.whatsapp}</a></li><li><a href="${TELEGRAM}">${t.telegram}</a></li><li><a href="mailto:${EMAIL}">${t.email}</a></li><li><a href="${b}/contact/">${t.quote}</a></li><li><a href="${b}/accessibility/">${t.view.h}</a></li></ul>
 </div></footer>
 </body>
 </html>
@@ -132,8 +133,9 @@ function form(lang, chosen) {
 </form>`;
 }
 
-const contactButtons = (lang) =>
-  `<p class="actions"><a class="btn" href="${WHATSAPP}">${T[lang].whatsappLong}</a><a class="btn quiet" href="tel:${PHONE}">${T[lang].call} ${PHONE_LABEL}</a></p>`;
+/** The quieter ways to reach us, under the one WhatsApp button. */
+const ways = (lang) => `<p class="ways"><a href="tel:${PHONE}">${PHONE_LABEL}</a> <a href="${TELEGRAM}">${T[lang].telegram}</a> <a href="mailto:${EMAIL}">${T[lang].email}</a></p>`;
+const contactButtons = (lang) => `<p class="actions"><a class="btn" href="${WHATSAPP}">${T[lang].whatsappLong}</a></p>${ways(lang)}`;
 
 const caseLink = (w) => `/work/${w.slug}/`;
 const shot = (i, eager) => `<img src="/img/${i.file}.webp" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${eager ? "" : ' loading="lazy"'}>`;
@@ -218,12 +220,12 @@ ${built.map((w) => `<article id="${w.slug}"><div><h3>${esc(w.name)}</h3><p>${esc
 <section class="here"><h2>${here[0]}</h2><ul>${here[1].map((i) => `<li>${i}</li>`).join("")}</ul></section>
 <section class="route"><h2>${h.stepsH}</h2><svg viewBox="0 0 1200 170" aria-hidden="true"><path d="M20 120C120 10 220 10 320 90S520 170 620 90 820 0 920 70 1080 140 1180 40"/><circle cx="20" cy="120" r="15"/><circle cx="320" cy="90" r="15"/><circle cx="620" cy="90" r="15"/><circle cx="920" cy="70" r="15"/></svg>
 <ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></section>
-<section class="closing"><div><h2>${t.contact.h1}</h2><p class="lead">${h.contactH}</p></div><div><p><a class="number" href="tel:${PHONE}">${PHONE_LABEL}</a></p><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p></div></section>`,
+<section class="closing"><div><h2>${t.contact.h1}</h2><p class="lead">${h.contactH}</p></div><div><p class="actions"><a class="btn" href="${WHATSAPP}">${t.whatsappLong}</a><a class="btn quiet" href="${b}/contact/">${t.quote}</a></p>${ways(lang)}</div></section>`,
   });
 
   for (const [slug, s] of Object.entries(t.services)) {
     const path = `/services/${slug}/`;
-    const chosen = { "custom-software-development-ethiopia": "custom", "erp-implementation-ethiopia": "erp" }[slug] ?? "cloud";
+    const chosen = { "custom-software-development-ethiopia": "custom", "erp-implementation-ethiopia": "erp", "system-integration-ethiopia": "integration", "ai-integration-ethiopia": "ai" }[slug] ?? "cloud";
     page(lang, path, {
       ...s,
       ld: [

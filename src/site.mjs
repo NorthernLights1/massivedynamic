@@ -2,11 +2,15 @@ export const SITE = "https://massivedynamic.dev";
 export const PHONE = "+251966923563";
 export const PHONE_LABEL = "+251 966 923 563";
 export const WHATSAPP = "https://wa.me/251966923563";
+export const TELEGRAM = "https://t.me/+251966923563"; // opens a chat only if that Telegram account lets people find it by number
+export const EMAIL = "temesgen.gebrekidan@massivedynamic.dev";
 
 // Form choices. The key is what the form sends; change the labels freely.
 export const SERVICES = {
   custom: { en: "Custom software", am: "ለድርጅትዎ የሚሠራ ሶፍትዌር" },
   erp: { en: "ERP or other ready-made system", am: "ERP ወይም ሌላ ዝግጁ ሲስተም" },
+  integration: { en: "Connecting systems we already have", am: "ያሉንን ሲስተሞች ማገናኘት" },
+  ai: { en: "Adding AI to our systems", am: "AI ወደ ሲስተሞቻችን ማስገባት" },
   cloud: { en: "Cloud and IT support", am: "ክላውድ እና የአይቲ ድጋፍ" },
   unsure: { en: "Not sure yet", am: "ገና አልወሰንኩም" },
 };
