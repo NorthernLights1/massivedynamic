@@ -154,11 +154,28 @@ ${T[lang].film.map(([title, text], i) => {
 }).join("\n")}
 </div></div>`;
 
-/** One project on the home page: how it was done before, and now. */
-const change = (lang, w) => `<article class="change"><div><h3>${esc(w.name)}</h3>
-<dl><div class="paper"><dt>${T[lang].before}</dt><dd>${esc(w.before[lang])}</dd></div><div><dt>${T[lang].now}</dt><dd>${esc(w.line[lang])}</dd></div></dl>
-${w.status ? `<p class="small">${esc(w.status[lang])}</p>` : ""}<a href="${caseLink(w)}" aria-label="${T[lang].readCase}: ${esc(w.name)}">${T[lang].readCase}</a> ${T[lang].englishOnly}</div>
-<div class="art">${device(w.image)}</div></article>`;
+/** Small working samples of three products. public/site.js makes them respond. */
+const samples = {
+  servepoint: ({ add, table, total, pay, drawer, unit, items }) => `<div class="sample till">
+<div class="keys" role="group" aria-label="${add}"><p>${add}</p>${items.map(([name, price]) => `<button type="button">${name}<span>${price} ${unit}</span></button>`).join("")}</div>
+<div class="bill"><p><strong>${table}</strong></p><ul>${items.map(([name, price, n]) => `<li data-price="${price}"${n ? "" : " hidden"}><span><b>${n}</b> × ${name}</span><span class="sum">${price * n}</span></li>`).join("")}</ul>
+<p class="total"><span>${total}</span><output><b>${items.reduce((sum, [, price, n]) => sum + price * n, 0)}</b> ${unit}</output></p><button type="button" class="btn">${pay}</button>
+<p class="drawer"><span>${drawer}</span><output><b>0</b> ${unit}</output></p></div></div>`,
+  suqrx: ({ move, today, one, many, states, items }) => `<div class="sample shelf" data-words="${esc(JSON.stringify([today, one, many, ...states]))}">
+<label for="months">${move}</label><output for="months">${today}</output><input id="months" type="range" min="0" max="12" value="0" aria-valuetext="${today}">
+<ul>${items.map(([name, left]) => `<li data-left="${left}" data-state="${left > 3 ? 0 : 1}" style="--left:${left / 14}"><span>${name}</span><b>${states[left > 3 ? 0 : 1]}</b><i></i></li>`).join("")}</ul></div>`,
+  clinic: ({ label, hint, none, items }) => `<div class="sample finder"><label for="patient">${label}</label><input id="patient" type="search" autocomplete="off" spellcheck="false" placeholder="${hint}">
+<ul>${items.map(([card, name]) => `<li><b>${card}</b> ${name}</li>`).join("")}</ul><p role="status" data-none="${none}"></p></div>`,
+};
+
+/** One project on the home page: how it was done before, how it is now, and a sample to try. */
+const change = (lang, slug, key) => {
+  const t = T[lang], w = work(slug);
+  return `<article class="change ${key}-band"><div class="wrap"><div><h3>${esc(w.name)}</h3>
+<dl><dt>${t.before}</dt><dd>${esc(w.before[lang])}</dd><dt>${t.now}</dt><dd class="now">${esc(w.line[lang])}</dd></dl>
+${w.status ? `<p class="small">${esc(w.status[lang])}</p>` : ""}<a href="${caseLink(w)}" aria-label="${t.readCase}: ${esc(w.name)}">${t.readCase}</a> ${t.englishOnly}</div>
+${samples[slug](t.samples[key])}</div></article>`;
+};
 
 const icons = [
   "M5 20V10M12 20V4M19 20v-7",
@@ -202,10 +219,10 @@ for (const lang of ["en", "am"]) {
   ["custom-software-development-ethiopia", h.h1, h.lead],
   ["erp-implementation-ethiopia", t.services["erp-implementation-ethiopia"].name, h.erp[1]],
   ["cloud-it-support-ethiopia", t.services["cloud-it-support-ethiopia"].name, h.cloudLine],
-].map(([slug, name, line]) => `<li><a href="${b}/services/${slug}/"><strong>${name}</strong><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join("")}</ul></section>
-<section class="wrap changes"><h2>${h.workH}</h2>
-${["servepoint", "suqrx", "clinic"].map((slug) => change(lang, work(slug))).join("\n")}
-<p><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></section>
+].map(([slug, name, line]) => `<li><a href="${b}/services/${slug}/"><strong>${name}</strong><span>${line}</span></a></li>`).join("")}</ul></section>
+<section class="changes" data-motion="/film/motion.js"><div class="wrap"><h2>${h.workH}</h2><p class="lead">${t.samples.lead}</p></div>
+${[["servepoint", "till"], ["suqrx", "shelf"], ["clinic", "finder"]].map(([slug, key]) => change(lang, slug, key)).join("\n")}
+<p class="wrap"><a class="btn quiet" href="${b}/work/">${t.seeWork}</a></p></section>
 <section class="steps"><div class="wrap"><h2>${h.stepsH}</h2><ol>${h.steps.map(([a, c]) => `<li><h3>${a}</h3><p>${c}</p></li>`).join("")}</ol></div></section>
 ${talk(lang)}`,
   });

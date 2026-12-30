@@ -51,3 +51,7 @@ The home page and `/work/` pick it up. A new industry is one new line in `CATEGO
 ```sh
 npx -y -p esbuild -p three sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v esbuild)")")" esbuild src/film.js --bundle --minify --format=esm --outfile=public/film/film.js'
 ```
+
+## The samples on the home page
+
+They work from `public/site.js`. Their movement uses GSAP: after a change to `src/motion.js`, run the command above with `-p gsap` in place of `-p three`, `src/motion.js` as input and `public/film/motion.js` as output.

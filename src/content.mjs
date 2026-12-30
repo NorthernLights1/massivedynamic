@@ -13,6 +13,13 @@ export const T = {
     shown: "ServePoint for bars, SuqRx for pharmacies.",
     before: "Before",
     now: "Now",
+    // The samples on the home page. Names, prices and dates are made up.
+    samples: {
+      lead: "Try a small sample of each. The names, prices and dates are made up.",
+      till: { add: "Tap to add to the bill", table: "Table 4", total: "Total", pay: "Paid in cash", drawer: "Cash the drawer should hold", unit: "birr", items: [["Macchiato", 60, 1], ["Water", 30, 1], ["Beer", 90, 0], ["Tibs", 420, 0]] },
+      shelf: { move: "Move the date forward", today: "Today", one: "In 1 month", many: "In # months", states: ["In date", "Expiring soon", "Expired"], items: [["Amoxicillin 500 mg", 2], ["Paracetamol 500 mg", 5], ["ORS sachets", 9], ["Metformin 500 mg", 14]] },
+      finder: { label: "Patient name or card number", hint: "Try Selam", none: "No card matches that.", items: [[1204, "Hana Tesfaye Bekele"], [1241, "Dawit Girma Alemu"], [1278, "Selam Haile Kebede"], [1315, "Yonas Abraha Tadesse"]] },
+    },
     // The film on the work page, scene by scene
     film: [
       ["In a pharmacy, it's SuqRx.", "Stock and sales on one phone."],
@@ -196,6 +203,12 @@ export const T = {
     shown: "ServePoint ለባር፣ SuqRx ለመድኃኒት ቤት።",
     before: "ቀድሞ",
     now: "አሁን",
+    samples: {
+      lead: "ከእያንዳንዱ ትንሽ ናሙና ይሞክሩ። ስሞቹ፣ ዋጋዎቹና ቀኖቹ ለናሙና የተፈጠሩ ናቸው።",
+      till: { add: "ወደ ሂሳቡ ለመጨመር ይንኩ", table: "ጠረጴዛ 4", total: "ጠቅላላ", pay: "በጥሬ ገንዘብ ተከፍሏል", drawer: "በመሳቢያው ውስጥ መኖር ያለበት ገንዘብ", unit: "ብር", items: [["ማኪያቶ", 60, 1], ["ውሃ", 30, 1], ["ቢራ", 90, 0], ["ጥብስ", 420, 0]] },
+      shelf: { move: "ቀኑን ወደፊት ያንቀሳቅሱ", today: "ዛሬ", one: "ከ1 ወር በኋላ", many: "ከ# ወር በኋላ", states: ["ጊዜው አላለፈም", "በቅርቡ ያበቃል", "ጊዜው አልፏል"], items: [["Amoxicillin 500 mg", 2], ["Paracetamol 500 mg", 5], ["ORS", 9], ["Metformin 500 mg", 14]] },
+      finder: { label: "የታካሚ ስም ወይም የካርድ ቁጥር", hint: "ለምሳሌ ሰላም", none: "የሚዛመድ ካርድ የለም።", items: [[1204, "ሐና ተስፋዬ በቀለ"], [1241, "ዳዊት ግርማ ዓለሙ"], [1278, "ሰላም ኃይሌ ከበደ"], [1315, "ዮናስ አብርሃ ታደሰ"]] },
+    },
     film: [
       ["በመድኃኒት ቤት፣ SuqRx።", "ክምችት እና ሽያጭ በአንድ ስልክ።"],
       ["ጊዜው ከማለፉ በፊት ይወቁ።", "እያንዳንዱ ባች። እያንዳንዱ ቀን።"],
